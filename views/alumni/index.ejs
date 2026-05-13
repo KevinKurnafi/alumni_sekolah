@@ -1,0 +1,62 @@
+<%- include('../partials/head') %>
+  <section class="search-panel">
+    <form action="/alumni" method="get" class="search-form">
+      <label class="search-input">
+        <span>Cari alumni</span>
+        <input type="search" name="q" value="<%= filters.q || '' %>" placeholder="Nama, profesi, perusahaan, kota">
+      </label>
+      <div class="filter-grid">
+        <select name="year" aria-label="Filter angkatan">
+          <option value="">Semua angkatan</option>
+          <% directoryFilters.years.forEach((year) => { %>
+            <option value="<%= year %>" <%= String(filters.year) === String(year) ? 'selected' : '' %>><%= year %></option>
+          <% }) %>
+        </select>
+        <select name="major" aria-label="Filter jurusan">
+          <option value="">Semua jurusan</option>
+          <% directoryFilters.majors.forEach((major) => { %>
+            <option value="<%= major %>" <%= filters.major === major ? 'selected' : '' %>><%= major %></option>
+          <% }) %>
+        </select>
+        <select name="city" aria-label="Filter kota">
+          <option value="">Semua kota</option>
+          <% directoryFilters.cities.forEach((city) => { %>
+            <option value="<%= city %>" <%= filters.city === city ? 'selected' : '' %>><%= city %></option>
+          <% }) %>
+        </select>
+      </div>
+      <button class="primary-button" type="submit">Terapkan Filter</button>
+    </form>
+  </section>
+
+  <section class="directory-grid">
+    <% if (alumni.length === 0) { %>
+      <div class="empty-state">
+        <span class="empty-mark">0</span>
+        <h2>Belum ada hasil</h2>
+        <p>Coba ganti kata kunci atau filter pencarian.</p>
+      </div>
+    <% } %>
+
+    <% alumni.forEach((member) => { %>
+      <a class="alumni-card" href="/alumni/<%= member.id %>">
+        <div class="profile-visual">
+          <% if (member.avatar_url) { %>
+            <img src="<%= member.avatar_url %>" alt="">
+          <% } else { %>
+            <span><%= member.name[0].toUpperCase() %></span>
+          <% } %>
+        </div>
+        <div class="alumni-copy">
+          <strong><%= member.name %></strong>
+          <p><%= member.occupation || 'Alumni' %><% if (member.company) { %> di <%= member.company %><% } %></p>
+          <div class="chip-row">
+            <span><%= member.graduation_year || '-' %></span>
+            <span><%= member.major || 'Umum' %></span>
+            <span><%= member.city || 'Domisili kosong' %></span>
+          </div>
+        </div>
+      </a>
+    <% }) %>
+  </section>
+<%- include('../partials/footer') %>

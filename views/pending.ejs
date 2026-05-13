@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+  <section class="status-card pending-card">
+    <span class="eyebrow">Verifikasi</span>
+    <h2>Profil kamu sedang ditinjau</h2>
+    <p>Admin alumni perlu memastikan data angkatan dan identitas kamu sebelum direktori komunitas terbuka.</p>
+    <div class="status-steps">
+      <span class="done">Daftar</span>
+      <span class="active">Cek admin</span>
+      <span>Aktif</span>
+    </div>
+    <form action="/logout" method="post">
+      <button class="secondary-button" type="submit">Keluar</button>
+    </form>
+  </section>
+<%- include('partials/footer') %>

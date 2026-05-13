@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+  <section class="composer-panel">
+    <button class="composer-toggle" type="button" data-toggle-target="event-form">
+      <span>Buat event atau reuni</span>
+      <strong>+</strong>
+    </button>
+    <div id="event-form" class="collapsible">
+      <%- include('../partials/errors') %>
+      <form action="/events" method="post" class="smart-form">
+        <label>
+          <span>Judul event</span>
+          <input type="text" name="title" placeholder="Reuni akbar angkatan 2016">
+        </label>
+        <label>
+          <span>Tanggal dan jam</span>
+          <input type="datetime-local" name="eventDate">
+        </label>
+        <label>
+          <span>Lokasi</span>
+          <input type="text" name="location" placeholder="Aula sekolah">
+        </label>
+        <label>
+          <span>Poster URL</span>
+          <input type="url" name="posterUrl" placeholder="https://...">
+        </label>
+        <label>
+          <span>Deskripsi</span>
+          <textarea name="description" rows="4"></textarea>
+        </label>
+        <button class="primary-button" type="submit">Terbitkan Event</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="event-list">
+    <% if (events.length === 0) { %>
+      <div class="empty-state">
+        <span class="empty-mark">0</span>
+        <h2>Belum ada event</h2>
+        <p>Event reuni dan agenda alumni akan tampil di sini.</p>
+      </div>
+    <% } %>
+
+    <% events.forEach((event) => { %>
+      <article class="event-card">
+        <% if (event.poster_url) { %>
+          <img class="event-poster" src="<%= event.poster_url %>" alt="">
+        <% } %>
+        <time><%= formatDate(event.event_date, { timeStyle: 'short' }) %></time>
+        <h2><%= event.title %></h2>
+        <p><%= event.description %></p>
+        <div class="event-foot">
+          <span><%= event.location %></span>
+          <strong><%= Number(event.attendee_count || 0) %> RSVP</strong>
+        </div>
+        <form action="/events/<%= event.id %>/rsvp" method="post" class="segmented-form">
+          <button name="response" value="hadir" type="submit">Hadir</button>
+          <button name="response" value="mungkin" type="submit">Mungkin</button>
+          <button name="response" value="tidak" type="submit">Tidak</button>
+        </form>
+      </article>
+    <% }) %>
+  </section>
+<%- include('../partials/footer') %>

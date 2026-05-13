@@ -1,0 +1,24 @@
+<% if (currentUser && currentUser.status === 'approved') { %>
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <a class="<%= currentPath === '/dashboard' ? 'active' : '' %>" href="/dashboard">
+      <span class="nav-icon">H</span>
+      <span>Home</span>
+    </a>
+    <a class="<%= currentPath.startsWith('/alumni') ? 'active' : '' %>" href="/alumni">
+      <span class="nav-icon">A</span>
+      <span>Alumni</span>
+    </a>
+    <a class="<%= currentPath.startsWith('/feed') ? 'active' : '' %>" href="/feed">
+      <span class="nav-icon">F</span>
+      <span>Kabar</span>
+    </a>
+    <a class="<%= currentPath.startsWith('/events') ? 'active' : '' %>" href="/events">
+      <span class="nav-icon">E</span>
+      <span>Event</span>
+    </a>
+    <a class="<%= currentPath.startsWith('/jobs') ? 'active' : '' %>" href="/jobs">
+      <span class="nav-icon">J</span>
+      <span>Karier</span>
+    </a>
+  </nav>
+<% } %>

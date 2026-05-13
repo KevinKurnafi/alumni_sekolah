@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+  <section class="empty-state">
+    <span class="empty-mark">!</span>
+    <h2><%= title %></h2>
+    <p><%= message %></p>
+    <a class="primary-button" href="<%= currentUser ? '/dashboard' : '/' %>">Kembali</a>
+  </section>
+<%- include('partials/footer') %>

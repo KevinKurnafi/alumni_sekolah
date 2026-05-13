@@ -1,0 +1,74 @@
+<%- include('../partials/head') %>
+  <section class="admin-hero">
+    <div>
+      <span class="eyebrow">Admin center</span>
+      <h2>Verifikasi cepat, komunitas tetap sehat.</h2>
+      <p>Prioritaskan alumni baru, pantau pertumbuhan, dan pastikan direktori tetap valid.</p>
+    </div>
+    <a class="primary-button" href="/admin/verifications">Verifikasi</a>
+  </section>
+
+  <section class="metric-grid">
+    <article>
+      <span>Total</span>
+      <strong><%= Number(stats.total || 0) %></strong>
+    </article>
+    <article>
+      <span>Aktif</span>
+      <strong><%= Number(stats.approved || 0) %></strong>
+    </article>
+    <article>
+      <span>Pending</span>
+      <strong><%= Number(stats.pending || 0) %></strong>
+    </article>
+    <article>
+      <span>Angkatan</span>
+      <strong><%= Number(stats.batches || 0) %></strong>
+    </article>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading inline">
+      <div>
+        <span class="eyebrow">Antrian</span>
+        <h2>Butuh verifikasi</h2>
+      </div>
+      <a href="/admin/verifications"><%= pendingUsers.length %> akun</a>
+    </div>
+    <div class="stack-list">
+      <% if (pendingUsers.length === 0) { %>
+        <div class="empty-strip">Tidak ada antrian verifikasi.</div>
+      <% } %>
+      <% pendingUsers.slice(0, 4).forEach((user) => { %>
+        <article class="mini-card">
+          <span class="mini-dot coral"></span>
+          <div>
+            <strong><%= user.name %></strong>
+            <p>Angkatan <%= user.graduation_year || '-' %> - <%= user.city || 'domisili kosong' %></p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <span class="eyebrow">Alumni aktif</span>
+      <h2>Terbaru disetujui</h2>
+    </div>
+    <div class="stack-list">
+      <% if (latestMembers.length === 0) { %>
+        <div class="empty-strip">Belum ada alumni aktif.</div>
+      <% } %>
+      <% latestMembers.forEach((member) => { %>
+        <article class="mini-card">
+          <span class="mini-dot mint"></span>
+          <div>
+            <strong><%= member.name %></strong>
+            <p><%= member.occupation || 'Alumni' %> - angkatan <%= member.graduation_year || '-' %></p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+<%- include('../partials/footer') %>

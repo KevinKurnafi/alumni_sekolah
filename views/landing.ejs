@@ -1,0 +1,74 @@
+<%- include('partials/head', { hideTopbar: true, screenClass: 'landing-screen' }) %>
+  <header class="landing-hero">
+    <nav class="landing-nav">
+      <a class="brand-pill brand-pill-large" href="/">
+        <span>AS</span>
+      </a>
+      <a class="ghost-link" href="/login">Masuk</a>
+    </nav>
+
+    <section class="hero-panel">
+      <span class="eyebrow">Ruang alumni digital</span>
+      <h1>Temukan angkatan, bangun jejaring, hidupkan kembali komunitas sekolah.</h1>
+      <p>Direktori alumni, kabar komunitas, event reuni, dan lowongan kerja dalam satu pengalaman mobile yang cepat.</p>
+      <div class="hero-actions">
+        <a class="primary-button" href="/register">Gabung Alumni</a>
+        <a class="secondary-button" href="/login">Saya Sudah Punya Akun</a>
+      </div>
+    </section>
+  </header>
+
+  <section class="metric-ribbon">
+    <article>
+      <strong><%= Number(stats.approved || 0) %></strong>
+      <span>Alumni aktif</span>
+    </article>
+    <article>
+      <strong><%= Number(stats.batches || 0) %></strong>
+      <span>Angkatan</span>
+    </article>
+    <article>
+      <strong><%= Number(stats.cities || 0) %></strong>
+      <span>Kota</span>
+    </article>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <span class="eyebrow">Terbaru</span>
+      <h2>Aktivitas komunitas</h2>
+    </div>
+    <div class="stack-list">
+      <% if (latestMembers.length === 0 && posts.length === 0 && events.length === 0) { %>
+        <div class="empty-strip">Belum ada aktivitas. Jadilah alumni pertama yang bergabung.</div>
+      <% } %>
+      <% latestMembers.forEach((member) => { %>
+        <article class="mini-card">
+          <span class="mini-dot mint"></span>
+          <div>
+            <strong><%= member.name %></strong>
+            <p>Angkatan <%= member.graduation_year || '-' %> bergabung dari <%= member.city || 'kota belum diisi' %>.</p>
+          </div>
+        </article>
+      <% }) %>
+      <% posts.forEach((post) => { %>
+        <article class="mini-card">
+          <span class="mini-dot coral"></span>
+          <div>
+            <strong><%= post.title %></strong>
+            <p>Kabar dari <%= post.name %>.</p>
+          </div>
+        </article>
+      <% }) %>
+      <% events.forEach((event) => { %>
+        <article class="mini-card">
+          <span class="mini-dot sky"></span>
+          <div>
+            <strong><%= event.title %></strong>
+            <p><%= formatDate(event.event_date) %> di <%= event.location %>.</p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+<%- include('partials/footer') %>

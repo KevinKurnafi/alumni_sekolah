@@ -1,0 +1,94 @@
+<%- include('../partials/head', { hideTopbar: true, screenClass: 'auth-screen' }) %>
+  <section class="auth-brand">
+    <a class="brand-pill brand-pill-large" href="/">
+      <span>AS</span>
+    </a>
+    <div>
+      <span class="eyebrow">Daftar alumni</span>
+      <h1>Lengkapi identitas untuk diverifikasi.</h1>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <%- include('../partials/errors') %>
+    <form action="/register" method="post" class="smart-form">
+      <div class="field-pair">
+        <label>
+          <span>Nama lengkap</span>
+          <input type="text" name="name" value="<%= form.name || '' %>" autocomplete="name" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" value="<%= form.email || '' %>" autocomplete="email" required>
+        </label>
+      </div>
+
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+      </label>
+
+      <div class="field-pair">
+        <label>
+          <span>Tahun lulus</span>
+          <input type="number" name="graduationYear" value="<%= form.graduationYear || '' %>" min="1950" max="2100" required>
+        </label>
+        <label>
+          <span>Jurusan</span>
+          <input type="text" name="major" value="<%= form.major || '' %>" placeholder="IPA, IPS, RPL">
+        </label>
+      </div>
+
+      <div class="field-pair">
+        <label>
+          <span>Kelas</span>
+          <input type="text" name="className" value="<%= form.className || '' %>" placeholder="XII A">
+        </label>
+        <label>
+          <span>No. HP</span>
+          <input type="tel" name="phone" value="<%= form.phone || '' %>" autocomplete="tel">
+        </label>
+      </div>
+
+      <div class="field-pair">
+        <label>
+          <span>Pekerjaan</span>
+          <input type="text" name="occupation" value="<%= form.occupation || '' %>" placeholder="Product Designer">
+        </label>
+        <label>
+          <span>Perusahaan</span>
+          <input type="text" name="company" value="<%= form.company || '' %>" placeholder="Nama perusahaan">
+        </label>
+      </div>
+
+      <label>
+        <span>Domisili</span>
+        <input type="text" name="city" value="<%= form.city || '' %>" placeholder="Jakarta, Bandung, Surabaya">
+      </label>
+
+      <label>
+        <span>Foto profil URL</span>
+        <input type="url" name="avatarUrl" value="<%= form.avatarUrl || '' %>" placeholder="https://...">
+      </label>
+
+      <label>
+        <span>Bio singkat</span>
+        <textarea name="bio" rows="4" placeholder="Ceritakan aktivitasmu sekarang"><%= form.bio || '' %></textarea>
+      </label>
+
+      <div class="toggle-row">
+        <label>
+          <input type="checkbox" name="showPhone" <%= form.showPhone ? 'checked' : '' %>>
+          <span>Tampilkan nomor HP di direktori</span>
+        </label>
+        <label>
+          <input type="checkbox" name="showEmail" <%= form.showEmail ? 'checked' : '' %>>
+          <span>Tampilkan email di direktori</span>
+        </label>
+      </div>
+
+      <button class="primary-button" type="submit">Kirim Pendaftaran</button>
+    </form>
+    <p class="switch-copy">Sudah punya akun? <a href="/login">Masuk</a></p>
+  </section>
+<%- include('../partials/footer') %>

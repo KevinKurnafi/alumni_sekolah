@@ -1,0 +1,63 @@
+<%- include('../partials/head') %>
+  <section class="composer-panel">
+    <button class="composer-toggle" type="button" data-toggle-target="post-form">
+      <span>Bagikan kabar alumni</span>
+      <strong>+</strong>
+    </button>
+    <div id="post-form" class="collapsible">
+      <%- include('../partials/errors') %>
+      <form action="/feed" method="post" class="smart-form">
+        <label>
+          <span>Judul</span>
+          <input type="text" name="title" placeholder="Contoh: Alumni 2017 buka studio kreatif">
+        </label>
+        <label>
+          <span>Kategori</span>
+          <select name="category">
+            <option value="kabar">Kabar</option>
+            <option value="prestasi">Prestasi</option>
+            <option value="usaha">Usaha</option>
+            <option value="duka">Duka</option>
+            <option value="pengumuman">Pengumuman</option>
+          </select>
+        </label>
+        <label>
+          <span>Isi kabar</span>
+          <textarea name="body" rows="5" placeholder="Tulis kabar yang ingin dibagikan"></textarea>
+        </label>
+        <button class="primary-button" type="submit">Publikasikan</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="feed-list">
+    <% if (posts.length === 0) { %>
+      <div class="empty-state">
+        <span class="empty-mark">0</span>
+        <h2>Belum ada kabar</h2>
+        <p>Mulai percakapan pertama untuk komunitas alumni.</p>
+      </div>
+    <% } %>
+
+    <% posts.forEach((post) => { %>
+      <article class="post-card">
+        <div class="post-meta">
+          <div class="profile-visual tiny">
+            <% if (post.avatar_url) { %>
+              <img src="<%= post.avatar_url %>" alt="">
+            <% } else { %>
+              <span><%= post.name[0].toUpperCase() %></span>
+            <% } %>
+          </div>
+          <div>
+            <strong><%= post.name %></strong>
+            <p>Angkatan <%= post.graduation_year || '-' %> - <%= formatDate(post.created_at) %></p>
+          </div>
+        </div>
+        <span class="category-badge"><%= post.category %></span>
+        <h2><%= post.title %></h2>
+        <p><%= post.body %></p>
+      </article>
+    <% }) %>
+  </section>
+<%- include('../partials/footer') %>

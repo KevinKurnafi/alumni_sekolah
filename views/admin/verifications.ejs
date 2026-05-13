@@ -1,0 +1,63 @@
+<%- include('../partials/head') %>
+  <section class="section-block">
+    <div class="section-heading">
+      <span class="eyebrow">Verifikasi</span>
+      <h2><%= pendingUsers.length %> alumni menunggu</h2>
+    </div>
+  </section>
+
+  <section class="verification-list">
+    <% if (pendingUsers.length === 0) { %>
+      <div class="empty-state">
+        <span class="empty-mark">OK</span>
+        <h2>Semua beres</h2>
+        <p>Tidak ada alumni yang menunggu verifikasi.</p>
+      </div>
+    <% } %>
+
+    <% pendingUsers.forEach((user) => { %>
+      <article class="verification-card">
+        <div class="post-meta">
+          <div class="profile-visual tiny">
+            <% if (user.avatar_url) { %>
+              <img src="<%= user.avatar_url %>" alt="">
+            <% } else { %>
+              <span><%= user.name[0].toUpperCase() %></span>
+            <% } %>
+          </div>
+          <div>
+            <strong><%= user.name %></strong>
+            <p><%= user.email %></p>
+          </div>
+        </div>
+        <div class="info-grid compact-info">
+          <article>
+            <span>Angkatan</span>
+            <strong><%= user.graduation_year || '-' %></strong>
+          </article>
+          <article>
+            <span>Jurusan</span>
+            <strong><%= user.major || '-' %></strong>
+          </article>
+          <article>
+            <span>Kota</span>
+            <strong><%= user.city || '-' %></strong>
+          </article>
+          <article>
+            <span>Pekerjaan</span>
+            <strong><%= user.occupation || '-' %></strong>
+          </article>
+        </div>
+        <p class="body-copy"><%= user.bio || 'Belum ada bio.' %></p>
+        <div class="admin-actions">
+          <form action="/admin/users/<%= user.id %>/approve" method="post">
+            <button class="primary-button" type="submit">Setujui</button>
+          </form>
+          <form action="/admin/users/<%= user.id %>/reject" method="post">
+            <button class="secondary-button danger-text" type="submit">Tolak</button>
+          </form>
+        </div>
+      </article>
+    <% }) %>
+  </section>
+<%- include('../partials/footer') %>

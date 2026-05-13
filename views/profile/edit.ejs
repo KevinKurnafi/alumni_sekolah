@@ -1,0 +1,83 @@
+<%- include('../partials/head') %>
+  <section class="profile-edit-head">
+    <div class="profile-visual large">
+      <% if (profile.avatar_url) { %>
+        <img src="<%= profile.avatar_url %>" alt="">
+      <% } else { %>
+        <span><%= profile.name[0].toUpperCase() %></span>
+      <% } %>
+    </div>
+    <div>
+      <span class="eyebrow">Profil saya</span>
+      <h2><%= profile.name %></h2>
+      <p>Status: <%= profile.status %></p>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <%- include('../partials/errors') %>
+    <form action="/profile" method="post" class="smart-form">
+      <label>
+        <span>Nama lengkap</span>
+        <input type="text" name="name" value="<%= profile.name || '' %>" required>
+      </label>
+      <div class="field-pair">
+        <label>
+          <span>Tahun lulus</span>
+          <input type="number" name="graduationYear" value="<%= profile.graduation_year || '' %>" min="1950" max="2100" required>
+        </label>
+        <label>
+          <span>Jurusan</span>
+          <input type="text" name="major" value="<%= profile.major || '' %>">
+        </label>
+      </div>
+      <div class="field-pair">
+        <label>
+          <span>Kelas</span>
+          <input type="text" name="className" value="<%= profile.class_name || '' %>">
+        </label>
+        <label>
+          <span>No. HP</span>
+          <input type="tel" name="phone" value="<%= profile.phone || '' %>">
+        </label>
+      </div>
+      <div class="field-pair">
+        <label>
+          <span>Pekerjaan</span>
+          <input type="text" name="occupation" value="<%= profile.occupation || '' %>">
+        </label>
+        <label>
+          <span>Perusahaan</span>
+          <input type="text" name="company" value="<%= profile.company || '' %>">
+        </label>
+      </div>
+      <label>
+        <span>Domisili</span>
+        <input type="text" name="city" value="<%= profile.city || '' %>">
+      </label>
+      <label>
+        <span>Foto profil URL</span>
+        <input type="url" name="avatarUrl" value="<%= profile.avatar_url || '' %>">
+      </label>
+      <label>
+        <span>Bio singkat</span>
+        <textarea name="bio" rows="4"><%= profile.bio || '' %></textarea>
+      </label>
+      <div class="toggle-row">
+        <label>
+          <input type="checkbox" name="showPhone" <%= profile.show_phone ? 'checked' : '' %>>
+          <span>Tampilkan nomor HP</span>
+        </label>
+        <label>
+          <input type="checkbox" name="showEmail" <%= profile.show_email ? 'checked' : '' %>>
+          <span>Tampilkan email</span>
+        </label>
+      </div>
+      <button class="primary-button" type="submit">Simpan Profil</button>
+    </form>
+  </section>
+
+  <form action="/logout" method="post" class="logout-panel">
+    <button class="secondary-button danger-text" type="submit">Keluar dari akun</button>
+  </form>
+<%- include('../partials/footer') %>

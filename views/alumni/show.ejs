@@ -1,0 +1,63 @@
+<%- include('../partials/head') %>
+  <section class="profile-hero">
+    <div class="profile-visual large">
+      <% if (alumni.avatar_url) { %>
+        <img src="<%= alumni.avatar_url %>" alt="">
+      <% } else { %>
+        <span><%= alumni.name[0].toUpperCase() %></span>
+      <% } %>
+    </div>
+    <div>
+      <span class="eyebrow">Angkatan <%= alumni.graduation_year || '-' %></span>
+      <h2><%= alumni.name %></h2>
+      <p><%= alumni.occupation || 'Alumni' %><% if (alumni.company) { %> di <%= alumni.company %><% } %></p>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <article>
+      <span>Jurusan</span>
+      <strong><%= alumni.major || '-' %></strong>
+    </article>
+    <article>
+      <span>Kelas</span>
+      <strong><%= alumni.class_name || '-' %></strong>
+    </article>
+    <article>
+      <span>Domisili</span>
+      <strong><%= alumni.city || '-' %></strong>
+    </article>
+    <article>
+      <span>Perusahaan</span>
+      <strong><%= alumni.company || '-' %></strong>
+    </article>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <span class="eyebrow">Cerita singkat</span>
+      <h2>Profil</h2>
+    </div>
+    <p class="body-copy"><%= alumni.bio || 'Alumni ini belum menambahkan bio.' %></p>
+  </section>
+
+  <section class="contact-panel">
+    <h2>Kontak</h2>
+    <div class="stack-list">
+      <article class="mini-card">
+        <span class="mini-dot mint"></span>
+        <div>
+          <strong>Email</strong>
+          <p><%= alumni.show_email ? alumni.email : 'Disembunyikan oleh pemilik profil' %></p>
+        </div>
+      </article>
+      <article class="mini-card">
+        <span class="mini-dot coral"></span>
+        <div>
+          <strong>Nomor HP</strong>
+          <p><%= alumni.show_phone ? (alumni.phone || '-') : 'Disembunyikan oleh pemilik profil' %></p>
+        </div>
+      </article>
+    </div>
+  </section>
+<%- include('../partials/footer') %>

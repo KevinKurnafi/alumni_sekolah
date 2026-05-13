@@ -1,0 +1,116 @@
+<%- include('partials/head') %>
+  <section class="welcome-panel">
+    <div>
+      <span class="eyebrow">Halo, <%= currentUser.name.split(' ')[0] %></span>
+      <h2>Jaringan alumni sedang bergerak.</h2>
+      <p>Gunakan direktori untuk mencari teman angkatan, buka kabar terbaru, atau pasang peluang karier.</p>
+    </div>
+    <% if (['admin', 'super_admin'].includes(currentUser.role)) { %>
+      <a class="small-button dark" href="/admin">Admin</a>
+    <% } %>
+  </section>
+
+  <section class="metric-grid">
+    <article>
+      <span>Total</span>
+      <strong><%= Number(stats.total || 0) %></strong>
+    </article>
+    <article>
+      <span>Aktif</span>
+      <strong><%= Number(stats.approved || 0) %></strong>
+    </article>
+    <article>
+      <span>Pending</span>
+      <strong><%= Number(stats.pending || 0) %></strong>
+    </article>
+    <article>
+      <span>Kota</span>
+      <strong><%= Number(stats.cities || 0) %></strong>
+    </article>
+  </section>
+
+  <section class="quick-grid" aria-label="Aksi cepat">
+    <a href="/alumni">
+      <strong>Direktori</strong>
+      <span>Cari alumni berdasarkan angkatan, kota, dan profesi.</span>
+    </a>
+    <a href="/events">
+      <strong>Reuni</strong>
+      <span>Lihat event dan RSVP ke agenda komunitas.</span>
+    </a>
+    <a href="/jobs">
+      <strong>Karier</strong>
+      <span>Bagikan lowongan dari jaringan alumni.</span>
+    </a>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading inline">
+      <div>
+        <span class="eyebrow">Direktori</span>
+        <h2>Alumni baru</h2>
+      </div>
+      <a href="/alumni">Lihat</a>
+    </div>
+    <div class="horizontal-list">
+      <% if (latestMembers.length === 0) { %>
+        <div class="empty-strip">Belum ada alumni aktif.</div>
+      <% } %>
+      <% latestMembers.forEach((member) => { %>
+        <a class="member-chip" href="/alumni/<%= member.id %>">
+          <% if (member.avatar_url) { %>
+            <img src="<%= member.avatar_url %>" alt="">
+          <% } else { %>
+            <span><%= member.name[0].toUpperCase() %></span>
+          <% } %>
+          <strong><%= member.name %></strong>
+          <small><%= member.occupation || 'Alumni' %></small>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading inline">
+      <div>
+        <span class="eyebrow">Kabar</span>
+        <h2>Terbaru</h2>
+      </div>
+      <a href="/feed">Buka</a>
+    </div>
+    <div class="stack-list">
+      <% if (posts.length === 0) { %>
+        <div class="empty-strip">Belum ada kabar alumni.</div>
+      <% } %>
+      <% posts.forEach((post) => { %>
+        <article class="post-card compact">
+          <span><%= post.category %></span>
+          <h3><%= post.title %></h3>
+          <p><%= post.body %></p>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading inline">
+      <div>
+        <span class="eyebrow">Agenda</span>
+        <h2>Event dekat</h2>
+      </div>
+      <a href="/events">Semua</a>
+    </div>
+    <div class="stack-list">
+      <% if (events.length === 0) { %>
+        <div class="empty-strip">Belum ada event.</div>
+      <% } %>
+      <% events.forEach((event) => { %>
+        <article class="event-card compact">
+          <time><%= formatDate(event.event_date, { timeStyle: 'short' }) %></time>
+          <h3><%= event.title %></h3>
+          <p><%= event.location %></p>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+<%- include('partials/footer') %>

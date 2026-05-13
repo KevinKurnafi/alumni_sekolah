@@ -1,0 +1,21 @@
+<header class="topbar">
+  <a class="brand-pill" href="<%= currentUser ? '/dashboard' : '/' %>" aria-label="<%= appName %>">
+    <span>AS</span>
+  </a>
+  <div class="topbar-copy">
+    <p><%= appName %></p>
+    <h1><%= typeof title !== 'undefined' ? title : 'Alumni' %></h1>
+  </div>
+  <% if (currentUser) { %>
+    <% const initials = currentUser.name.split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase(); %>
+    <a class="avatar-button" href="/profile" aria-label="Profil saya">
+      <% if (currentUser.avatar_url) { %>
+        <img src="<%= currentUser.avatar_url %>" alt="">
+      <% } else { %>
+        <span><%= initials || 'AS' %></span>
+      <% } %>
+    </a>
+  <% } else { %>
+    <a class="ghost-link" href="/login">Masuk</a>
+  <% } %>
+</header>

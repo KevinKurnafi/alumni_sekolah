@@ -1,0 +1,29 @@
+{
+  "name": "alumni-sekolah",
+  "version": "1.0.0",
+  "description": "Aplikasi alumni sekolah berbasis Node.js, Express, EJS, dan MySQL.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "admin:create": "node scripts/create-admin.js"
+  },
+  "keywords": [
+    "alumni",
+    "express",
+    "ejs",
+    "mysql"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "method-override": "^3.0.0",
+    "mysql2": "^3.11.5"
+  }
+}

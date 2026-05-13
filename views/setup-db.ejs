@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+  <section class="setup-panel">
+    <span class="eyebrow">Setup database</span>
+    <h2>MySQL belum siap dipakai</h2>
+    <p>Server Express sudah hidup, tapi koneksi database belum tersedia atau tabel belum dibuat.</p>
+    <div class="code-card">
+      <code>copy .env.example .env</code>
+      <code>mysql -u root -p &lt; database/schema.sql</code>
+      <code>npm run admin:create</code>
+    </div>
+    <p class="muted">Detail: <%= error.code || error.message %></p>
+  </section>
+<%- include('partials/footer') %>
