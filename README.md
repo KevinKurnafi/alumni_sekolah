@@ -1,6 +1,6 @@
-# Alumni Sekolah
+# AlumniHub
 
-Aplikasi alumni sekolah dengan backend Node.js + Express, view server-rendered EJS, dan database MySQL. UI dibuat mobile-first untuk direktori alumni, verifikasi akun, kabar alumni, event, lowongan, dan dashboard admin.
+Platform tracer study dan manajemen alumni untuk sekolah, SMK, SMA, kampus, dan lembaga pendidikan. Backend menggunakan Node.js + Express, view server-rendered EJS, dan database MySQL sesuai fondasi project yang sudah berjalan.
 
 ## Setup
 
@@ -38,7 +38,8 @@ Default app berjalan di `http://localhost:3000`.
 
 ## Flow MVP
 
+- Landing page SaaS AlumniHub.
 - Alumni daftar dan masuk status `pending`.
 - Admin memverifikasi alumni.
-- Alumni yang sudah `approved` bisa mengakses direktori, feed, event, lowongan, dan profil.
-- Admin bisa melihat statistik dan memproses verifikasi.
+- Alumni yang sudah `approved` bisa mengakses portal, direktori, feed, event, lowongan, analytics, tracer study, dan profil.
+- Admin bisa melihat dashboard sekolah, statistik outcome, tracer study, notifikasi, dan antrian verifikasi.

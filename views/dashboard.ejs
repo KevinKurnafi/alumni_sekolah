@@ -1,114 +1,173 @@
 <%- include('partials/head') %>
-  <section class="welcome-panel">
-    <div>
-      <span class="eyebrow">Halo, <%= currentUser.name.split(' ')[0] %></span>
-      <h2>Jaringan alumni sedang bergerak.</h2>
-      <p>Gunakan direktori untuk mencari teman angkatan, buka kabar terbaru, atau pasang peluang karier.</p>
-    </div>
-    <% if (['admin', 'super_admin'].includes(currentUser.role)) { %>
-      <a class="small-button dark" href="/admin">Admin</a>
-    <% } %>
-  </section>
-
-  <section class="metric-grid">
-    <article>
-      <span>Total</span>
-      <strong><%= Number(stats.total || 0) %></strong>
-    </article>
-    <article>
-      <span>Aktif</span>
-      <strong><%= Number(stats.approved || 0) %></strong>
-    </article>
-    <article>
-      <span>Pending</span>
-      <strong><%= Number(stats.pending || 0) %></strong>
-    </article>
-    <article>
-      <span>Kota</span>
-      <strong><%= Number(stats.cities || 0) %></strong>
-    </article>
-  </section>
-
-  <section class="quick-grid" aria-label="Aksi cepat">
-    <a href="/alumni">
-      <strong>Direktori</strong>
-      <span>Cari alumni berdasarkan angkatan, kota, dan profesi.</span>
-    </a>
-    <a href="/events">
-      <strong>Reuni</strong>
-      <span>Lihat event dan RSVP ke agenda komunitas.</span>
-    </a>
-    <a href="/jobs">
-      <strong>Karier</strong>
-      <span>Bagikan lowongan dari jaringan alumni.</span>
-    </a>
-  </section>
-
-  <section class="section-block">
-    <div class="section-heading inline">
-      <div>
-        <span class="eyebrow">Direktori</span>
-        <h2>Alumni baru</h2>
+  <section class="dash-hero">
+    <div class="dash-hero-copy">
+      <div class="dash-kicker">
+        <span>AlumniHub OS</span>
+        <strong>Live workspace</strong>
       </div>
-      <a href="/alumni">Lihat</a>
+      <h2>Halo, <%= currentUser.name.split(' ')[0] %>. Semua aktivitas alumni dalam satu command center.</h2>
+      <p>Kelola profil, tracer study, analytics, event, dan peluang karier dengan tampilan yang cepat dibaca dan siap dipakai sekolah.</p>
+      <div class="dash-hero-actions">
+        <a class="primary-button" href="/profile">Lengkapi Profil</a>
+        <a class="secondary-button" href="/tracer">Isi Tracer</a>
+        <% if (['operator', 'school_admin', 'admin', 'super_admin'].includes(currentUser.role)) { %>
+          <a class="secondary-button" href="/admin">Admin Sekolah</a>
+        <% } %>
+      </div>
     </div>
-    <div class="horizontal-list">
-      <% if (latestMembers.length === 0) { %>
-        <div class="empty-strip">Belum ada alumni aktif.</div>
-      <% } %>
-      <% latestMembers.forEach((member) => { %>
-        <a class="member-chip" href="/alumni/<%= member.id %>">
-          <% if (member.avatar_url) { %>
-            <img src="<%= member.avatar_url %>" alt="">
-          <% } else { %>
-            <span><%= member.name[0].toUpperCase() %></span>
+    <div class="dash-orbit-card" aria-label="Ringkasan data alumni">
+      <div class="orbit-ring">
+        <span></span>
+        <span></span>
+        <strong><%= Number(stats.approved || 0) %></strong>
+      </div>
+      <div class="orbit-copy">
+        <span>Verified profiles</span>
+        <p><%= Number(stats.pending || 0) %> akun menunggu verifikasi dan <%= Number(stats.cities || 0) %> kota alumni tercatat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-metrics">
+    <article>
+      <div><span>Total alumni</span><strong><%= Number(stats.total || 0) %></strong></div>
+      <i style="--w: 78%"></i>
+    </article>
+    <article>
+      <div><span>Profil aktif</span><strong><%= Number(stats.approved || 0) %></strong></div>
+      <i style="--w: 64%"></i>
+    </article>
+    <article>
+      <div><span>Survey pending</span><strong><%= Number(stats.pending || 0) %></strong></div>
+      <i style="--w: 38%"></i>
+    </article>
+    <article>
+      <div><span>Kota alumni</span><strong><%= Number(stats.cities || 0) %></strong></div>
+      <i style="--w: 52%"></i>
+    </article>
+  </section>
+
+  <section class="dash-grid">
+    <div class="dash-main">
+      <section class="dash-panel outcome-panel">
+        <div class="section-heading inline">
+          <div>
+            <span class="eyebrow">Outcome radar</span>
+            <h2>Peta aktivitas alumni</h2>
+          </div>
+          <a href="/analytics">Detail</a>
+        </div>
+        <div class="outcome-visual">
+          <div class="radar-scope">
+            <span class="radar-sweep"></span>
+            <i style="--x: 18%; --y: 62%"></i>
+            <i style="--x: 72%; --y: 24%"></i>
+            <i style="--x: 58%; --y: 70%"></i>
+            <i style="--x: 36%; --y: 35%"></i>
+          </div>
+          <div class="outcome-bars">
+            <div><span>Bekerja</span><strong>68%</strong><i style="--w: 68%"></i></div>
+            <div><span>Kuliah</span><strong>21%</strong><i style="--w: 21%"></i></div>
+            <div><span>Wirausaha</span><strong>11%</strong><i style="--w: 11%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dash-panel">
+        <div class="dash-tabs" role="tablist" aria-label="Dashboard content">
+          <button class="active" type="button" data-tab-target="tab-tracer">Tracer</button>
+          <button type="button" data-tab-target="tab-career">Karier</button>
+          <button type="button" data-tab-target="tab-event">Event</button>
+        </div>
+        <div class="dash-tab-panel active" id="tab-tracer">
+          <div class="timeline-list">
+            <article><span></span><div><strong>Tracer semester aktif</strong><p>Response rate disiapkan untuk laporan akreditasi dan evaluasi kurikulum.</p></div></article>
+            <article><span></span><div><strong>Reminder otomatis</strong><p>Email dan WhatsApp reminder bisa dihubungkan ke provider tahap berikutnya.</p></div></article>
+          </div>
+        </div>
+        <div class="dash-tab-panel" id="tab-career">
+          <div class="stack-list">
+            <% if (jobs.length === 0) { %>
+              <div class="empty-strip">Belum ada lowongan alumni.</div>
+            <% } %>
+            <% jobs.forEach((job) => { %>
+              <article class="mini-card"><span class="mini-dot mint"></span><div><strong><%= job.title %></strong><p><%= job.company %> - <%= job.location %></p></div></article>
+            <% }) %>
+          </div>
+        </div>
+        <div class="dash-tab-panel" id="tab-event">
+          <div class="stack-list">
+            <% if (events.length === 0) { %>
+              <div class="empty-strip">Belum ada event alumni.</div>
+            <% } %>
+            <% events.forEach((event) => { %>
+              <article class="mini-card"><span class="mini-dot sky"></span><div><strong><%= event.title %></strong><p><%= formatDate(event.event_date, { timeStyle: 'short' }) %> - <%= event.location %></p></div></article>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="dash-side">
+      <section class="dash-panel quick-command">
+        <div class="section-heading">
+          <span class="eyebrow">Quick command</span>
+          <h2>Aksi cepat</h2>
+        </div>
+        <div class="command-grid">
+          <a href="/tracer"><span>T</span><strong>Tracer</strong></a>
+          <a href="/analytics"><span>A</span><strong>Analytics</strong></a>
+          <a href="/alumni"><span>D</span><strong>Direktori</strong></a>
+          <a href="/events"><span>E</span><strong>Event</strong></a>
+          <a href="/jobs"><span>J</span><strong>Karier</strong></a>
+          <a href="/feed"><span>F</span><strong>Kabar</strong></a>
+        </div>
+      </section>
+
+      <section class="dash-panel">
+        <div class="section-heading inline">
+          <div>
+            <span class="eyebrow">Alumni baru</span>
+            <h2>Verified</h2>
+          </div>
+          <a href="/alumni">Lihat</a>
+        </div>
+        <div class="alumni-stream">
+          <% if (latestMembers.length === 0) { %>
+            <div class="empty-strip">Belum ada alumni aktif.</div>
           <% } %>
-          <strong><%= member.name %></strong>
-          <small><%= member.occupation || 'Alumni' %></small>
-        </a>
-      <% }) %>
-    </div>
+          <% latestMembers.slice(0, 5).forEach((member) => { %>
+            <a href="/alumni/<%= member.id %>">
+              <% if (member.avatar_url) { %>
+                <img src="<%= member.avatar_url %>" alt="">
+              <% } else { %>
+                <span><%= member.name[0].toUpperCase() %></span>
+              <% } %>
+              <div><strong><%= member.name %></strong><small><%= member.occupation || 'Alumni' %></small></div>
+            </a>
+          <% }) %>
+        </div>
+      </section>
+    </aside>
   </section>
 
-  <section class="section-block">
+  <section class="dash-panel feed-panel">
     <div class="section-heading inline">
       <div>
-        <span class="eyebrow">Kabar</span>
-        <h2>Terbaru</h2>
+        <span class="eyebrow">Kabar alumni</span>
+        <h2>Aktivitas terbaru</h2>
       </div>
-      <a href="/feed">Buka</a>
+      <a href="/feed">Buka feed</a>
     </div>
-    <div class="stack-list">
+    <div class="feed-strip">
       <% if (posts.length === 0) { %>
         <div class="empty-strip">Belum ada kabar alumni.</div>
       <% } %>
       <% posts.forEach((post) => { %>
-        <article class="post-card compact">
+        <article>
           <span><%= post.category %></span>
           <h3><%= post.title %></h3>
           <p><%= post.body %></p>
-        </article>
-      <% }) %>
-    </div>
-  </section>
-
-  <section class="section-block">
-    <div class="section-heading inline">
-      <div>
-        <span class="eyebrow">Agenda</span>
-        <h2>Event dekat</h2>
-      </div>
-      <a href="/events">Semua</a>
-    </div>
-    <div class="stack-list">
-      <% if (events.length === 0) { %>
-        <div class="empty-strip">Belum ada event.</div>
-      <% } %>
-      <% events.forEach((event) => { %>
-        <article class="event-card compact">
-          <time><%= formatDate(event.event_date, { timeStyle: 'short' }) %></time>
-          <h3><%= event.title %></h3>
-          <p><%= event.location %></p>
         </article>
       <% }) %>
     </div>

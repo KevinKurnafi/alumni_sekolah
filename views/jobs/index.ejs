@@ -1,50 +1,40 @@
 <%- include('../partials/head') %>
-  <section class="composer-panel">
-    <button class="composer-toggle" type="button" data-toggle-target="job-form">
-      <span>Pasang lowongan</span>
-      <strong>+</strong>
-    </button>
+  <section class="module-hero jobs-hero">
+    <div class="module-hero-copy">
+      <span class="module-kicker">Alumni Job Portal</span>
+      <h2>Lowongan dari jaringan alumni, tampil seperti talent marketplace modern.</h2>
+      <p>Bagikan peluang kerja, remote, hybrid, onsite, dan bantu alumni menemukan karier berikutnya.</p>
+      <div class="module-pills">
+        <span><%= jobs.length %> lowongan</span>
+        <span>Partner alumni</span>
+        <span>Career-ready</span>
+      </div>
+    </div>
+    <button class="primary-button" type="button" data-toggle-target="job-form">Pasang Lowongan</button>
+  </section>
+
+  <section class="composer-panel neo-composer">
     <div id="job-form" class="collapsible">
       <%- include('../partials/errors') %>
       <form action="/jobs" method="post" class="smart-form">
-        <label>
-          <span>Posisi</span>
-          <input type="text" name="title" placeholder="Frontend Developer">
-        </label>
-        <label>
-          <span>Perusahaan</span>
-          <input type="text" name="company" placeholder="Nama perusahaan">
-        </label>
         <div class="field-pair">
-          <label>
-            <span>Lokasi</span>
-            <input type="text" name="location" placeholder="Jakarta">
-          </label>
-          <label>
-            <span>Tipe kerja</span>
-            <select name="workType">
-              <option value="onsite">Onsite</option>
-              <option value="hybrid">Hybrid</option>
-              <option value="remote">Remote</option>
-            </select>
-          </label>
+          <label><span>Posisi</span><input type="text" name="title" placeholder="Frontend Developer"></label>
+          <label><span>Perusahaan</span><input type="text" name="company" placeholder="Nama perusahaan"></label>
         </div>
-        <label>
-          <span>Link lamaran</span>
-          <input type="url" name="applyUrl" placeholder="https://...">
-        </label>
-        <label>
-          <span>Deskripsi</span>
-          <textarea name="description" rows="4"></textarea>
-        </label>
+        <div class="field-pair">
+          <label><span>Lokasi</span><input type="text" name="location" placeholder="Jakarta"></label>
+          <label><span>Tipe kerja</span><select name="workType"><option value="onsite">Onsite</option><option value="hybrid">Hybrid</option><option value="remote">Remote</option></select></label>
+        </div>
+        <label><span>Link lamaran</span><input type="url" name="applyUrl" placeholder="https://..."></label>
+        <label><span>Deskripsi</span><textarea name="description" rows="4" placeholder="Kualifikasi, tanggung jawab, benefit"></textarea></label>
         <button class="primary-button" type="submit">Pasang Lowongan</button>
       </form>
     </div>
   </section>
 
-  <section class="job-list">
+  <section class="neo-card-list">
     <% if (jobs.length === 0) { %>
-      <div class="empty-state">
+      <div class="empty-state neo-empty">
         <span class="empty-mark">0</span>
         <h2>Belum ada lowongan</h2>
         <p>Bagikan peluang kerja dari jaringan alumni.</p>
@@ -52,13 +42,16 @@
     <% } %>
 
     <% jobs.forEach((job) => { %>
-      <article class="job-card">
-        <span class="work-type"><%= job.work_type %></span>
+      <article class="job-card neo-job-card">
+        <div class="card-mini-top">
+          <span class="work-type"><%= job.work_type %></span>
+          <em><%= job.graduation_year || '-' %></em>
+        </div>
         <h2><%= job.title %></h2>
-        <p><%= job.company %> - <%= job.location %></p>
+        <p class="job-company"><%= job.company %> - <%= job.location %></p>
         <p><%= job.description %></p>
         <div class="job-foot">
-          <small>Dibagikan oleh <%= job.name %>, angkatan <%= job.graduation_year || '-' %></small>
+          <small>Dibagikan oleh <%= job.name %></small>
           <% if (job.apply_url) { %>
             <a class="small-button" href="<%= job.apply_url %>" target="_blank" rel="noreferrer">Lamar</a>
           <% } %>

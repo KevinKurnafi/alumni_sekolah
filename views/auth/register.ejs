@@ -1,94 +1,144 @@
-<%- include('../partials/head', { hideTopbar: true, screenClass: 'auth-screen' }) %>
-  <section class="auth-brand">
-    <a class="brand-pill brand-pill-large" href="/">
-      <span>AS</span>
-    </a>
-    <div>
-      <span class="eyebrow">Daftar alumni</span>
-      <h1>Lengkapi identitas untuk diverifikasi.</h1>
-    </div>
-  </section>
-
-  <section class="form-panel">
+<%- include('../partials/head', { hideTopbar: true, screenClass: 'auth-screen register-screen' }) %>
+  <section class="register-layout">
+    <section class="register-card">
+      <div class="register-hud-layer" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <a class="register-card-brand" href="/">
+        <img src="/logo%20app%20alumnihub.png" alt="AlumniHub">
+        <strong>AlumniHub</strong>
+      </a>
+      <div class="register-card-head">
+        <span class="eyebrow">Daftar alumni</span>
+        <h2>Lengkapi data verifikasi</h2>
+        <p>Gunakan data asli agar admin sekolah bisa menyetujui akun dengan cepat.</p>
+      </div>
     <%- include('../partials/errors') %>
-    <form action="/register" method="post" class="smart-form">
-      <div class="field-pair">
-        <label>
-          <span>Nama lengkap</span>
-          <input type="text" name="name" value="<%= form.name || '' %>" autocomplete="name" required>
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" name="email" value="<%= form.email || '' %>" autocomplete="email" required>
-        </label>
-      </div>
+      <form action="/register" method="post" class="smart-form register-form">
+        <fieldset>
+          <legend><span>01</span> Workspace sekolah</legend>
+          <label class="field-control">
+            <span>Pilih sekolah/kampus</span>
+            <i>S</i>
+            <select name="schoolId" required>
+              <option value="">Pilih workspace AlumniHub</option>
+              <% (schools || []).forEach((school) => { %>
+                <option value="<%= school.id %>" <%= Number(form.schoolId) === Number(school.id) ? 'selected' : '' %>>
+                  <%= school.name %><%= school.city ? ' - ' + school.city : '' %>
+                </option>
+              <% }) %>
+            </select>
+          </label>
+        </fieldset>
 
-      <label>
-        <span>Password</span>
-        <input type="password" name="password" autocomplete="new-password" minlength="8" required>
-      </label>
+        <fieldset>
+          <legend><span>02</span> Akun alumni</legend>
+          <div class="field-pair">
+            <label class="field-control">
+              <span>Nama lengkap</span>
+              <i>N</i>
+              <input type="text" name="name" value="<%= form.name || '' %>" autocomplete="name" placeholder="Nama sesuai data sekolah" required>
+            </label>
+            <label class="field-control">
+              <span>Email aktif</span>
+              <i>@</i>
+              <input type="email" name="email" value="<%= form.email || '' %>" autocomplete="email" placeholder="nama@email.com" required>
+            </label>
+          </div>
 
-      <div class="field-pair">
-        <label>
-          <span>Tahun lulus</span>
-          <input type="number" name="graduationYear" value="<%= form.graduationYear || '' %>" min="1950" max="2100" required>
-        </label>
-        <label>
-          <span>Jurusan</span>
-          <input type="text" name="major" value="<%= form.major || '' %>" placeholder="IPA, IPS, RPL">
-        </label>
-      </div>
+          <label class="field-control">
+            <span>Password</span>
+            <i>*</i>
+            <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter" required>
+          </label>
+        </fieldset>
 
-      <div class="field-pair">
-        <label>
-          <span>Kelas</span>
-          <input type="text" name="className" value="<%= form.className || '' %>" placeholder="XII A">
-        </label>
-        <label>
-          <span>No. HP</span>
-          <input type="tel" name="phone" value="<%= form.phone || '' %>" autocomplete="tel">
-        </label>
-      </div>
+        <fieldset>
+          <legend><span>03</span> Data akademik</legend>
+          <div class="field-pair">
+            <label class="field-control">
+              <span>Tahun lulus</span>
+              <i>#</i>
+              <input type="number" name="graduationYear" value="<%= form.graduationYear || '' %>" min="1950" max="2100" placeholder="2024" required>
+            </label>
+            <label class="field-control">
+              <span>Jurusan</span>
+              <i>J</i>
+              <input type="text" name="major" value="<%= form.major || '' %>" placeholder="RPL, IPA, IPS">
+            </label>
+          </div>
 
-      <div class="field-pair">
-        <label>
-          <span>Pekerjaan</span>
-          <input type="text" name="occupation" value="<%= form.occupation || '' %>" placeholder="Product Designer">
-        </label>
-        <label>
-          <span>Perusahaan</span>
-          <input type="text" name="company" value="<%= form.company || '' %>" placeholder="Nama perusahaan">
-        </label>
-      </div>
+          <div class="field-pair">
+            <label class="field-control">
+              <span>Kelas</span>
+              <i>K</i>
+              <input type="text" name="className" value="<%= form.className || '' %>" placeholder="XII A">
+            </label>
+            <label class="field-control">
+              <span>No. HP</span>
+              <i>P</i>
+              <input type="tel" name="phone" value="<%= form.phone || '' %>" autocomplete="tel" placeholder="08xxxxxxxxxx">
+            </label>
+          </div>
+        </fieldset>
 
-      <label>
-        <span>Domisili</span>
-        <input type="text" name="city" value="<%= form.city || '' %>" placeholder="Jakarta, Bandung, Surabaya">
-      </label>
+        <fieldset>
+          <legend><span>04</span> Karier & profil</legend>
+          <div class="field-pair">
+            <label class="field-control">
+              <span>Pekerjaan</span>
+              <i>W</i>
+              <input type="text" name="occupation" value="<%= form.occupation || '' %>" placeholder="Frontend Developer">
+            </label>
+            <label class="field-control">
+              <span>Perusahaan</span>
+              <i>C</i>
+              <input type="text" name="company" value="<%= form.company || '' %>" placeholder="Nama perusahaan">
+            </label>
+          </div>
 
-      <label>
-        <span>Foto profil URL</span>
-        <input type="url" name="avatarUrl" value="<%= form.avatarUrl || '' %>" placeholder="https://...">
-      </label>
+          <div class="field-pair">
+            <label class="field-control">
+              <span>Domisili</span>
+              <i>D</i>
+              <input type="text" name="city" value="<%= form.city || '' %>" placeholder="Jakarta">
+            </label>
+            <label class="field-control">
+              <span>Foto profil URL</span>
+              <i>U</i>
+              <input type="url" name="avatarUrl" value="<%= form.avatarUrl || '' %>" placeholder="https://...">
+            </label>
+          </div>
 
-      <label>
-        <span>Bio singkat</span>
-        <textarea name="bio" rows="4" placeholder="Ceritakan aktivitasmu sekarang"><%= form.bio || '' %></textarea>
-      </label>
+          <label class="field-control field-control-textarea">
+            <span>Bio singkat</span>
+            <i>B</i>
+            <textarea name="bio" rows="4" placeholder="Ceritakan aktivitas, skill, atau pendidikan lanjutanmu"><%= form.bio || '' %></textarea>
+          </label>
+        </fieldset>
 
-      <div class="toggle-row">
-        <label>
-          <input type="checkbox" name="showPhone" <%= form.showPhone ? 'checked' : '' %>>
-          <span>Tampilkan nomor HP di direktori</span>
-        </label>
-        <label>
-          <input type="checkbox" name="showEmail" <%= form.showEmail ? 'checked' : '' %>>
-          <span>Tampilkan email di direktori</span>
-        </label>
-      </div>
+        <div class="privacy-card">
+          <div>
+            <strong>Kontrol visibilitas</strong>
+            <p>Pilih data kontak yang boleh tampil di direktori alumni.</p>
+          </div>
+          <div class="toggle-row">
+            <label>
+              <input type="checkbox" name="showPhone" <%= form.showPhone ? 'checked' : '' %>>
+              <span>Tampilkan nomor HP</span>
+            </label>
+            <label>
+              <input type="checkbox" name="showEmail" <%= form.showEmail ? 'checked' : '' %>>
+              <span>Tampilkan email</span>
+            </label>
+          </div>
+        </div>
 
-      <button class="primary-button" type="submit">Kirim Pendaftaran</button>
-    </form>
-    <p class="switch-copy">Sudah punya akun? <a href="/login">Masuk</a></p>
+        <button class="primary-button" type="submit">Kirim Pendaftaran</button>
+      </form>
+      <p class="switch-copy">Sudah punya akun? <a href="/login">Masuk</a></p>
+    </section>
   </section>
 <%- include('../partials/footer') %>

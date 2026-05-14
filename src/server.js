@@ -12,7 +12,7 @@ const adminRoutes = require('./routes/admin');
 dotenv.config();
 
 const app = express();
-const appName = process.env.APP_NAME || 'Alumni Sekolah';
+const appName = process.env.APP_NAME || 'AlumniHub';
 const port = Number(process.env.APP_PORT || process.env.PORT || 3000);
 
 app.set('view engine', 'ejs');

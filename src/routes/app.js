@@ -45,18 +45,18 @@ router.get('/', asyncHandler(async (req, res) => {
 }));
 
 router.get('/dashboard', requireAuth, asyncHandler(async (req, res) => {
-  if (req.session.user.status !== 'approved' && !['admin', 'super_admin'].includes(req.session.user.role)) {
+  if (req.session.user.status !== 'approved' && !['operator', 'school_admin', 'admin', 'super_admin'].includes(req.session.user.role)) {
     return res.render('pending', {
       title: 'Menunggu Verifikasi'
     });
   }
 
   const [stats, latestMembers, posts, events, jobs] = await Promise.all([
-    users.getStats(),
-    users.recentApproved(6),
-    content.latestPosts(4),
-    content.upcomingEvents(3),
-    content.latestJobs(3)
+    users.getStats(req.session.user),
+    users.recentApproved(6, req.session.user),
+    content.latestPosts(4, req.session.user),
+    content.upcomingEvents(3, req.session.user),
+    content.latestJobs(3, req.session.user)
   ]);
 
   return res.render('dashboard', {
@@ -78,8 +78,8 @@ router.get('/alumni', requireApproved, asyncHandler(async (req, res) => {
   };
 
   const [alumni, directoryFilters] = await Promise.all([
-    users.listApproved(filters),
-    users.directoryFilters()
+    users.listApproved(filters, req.session.user),
+    users.directoryFilters(req.session.user)
   ]);
 
   return res.render('alumni/index', {
@@ -91,7 +91,7 @@ router.get('/alumni', requireApproved, asyncHandler(async (req, res) => {
 }));
 
 router.get('/alumni/:id', requireApproved, asyncHandler(async (req, res) => {
-  const alumni = await users.findById(req.params.id);
+  const alumni = await users.findById(req.params.id, req.session.user);
 
   if (!alumni || alumni.status !== 'approved') {
     return res.status(404).render('error', {
@@ -106,8 +106,38 @@ router.get('/alumni/:id', requireApproved, asyncHandler(async (req, res) => {
   });
 }));
 
+router.get('/tracer', requireApproved, asyncHandler(async (req, res) => {
+  const [stats, latestMembers] = await Promise.all([
+    users.getStats(req.session.user),
+    users.recentApproved(8, req.session.user)
+  ]);
+
+  return res.render('tracer/index', {
+    title: 'Tracer Study',
+    stats,
+    latestMembers
+  });
+}));
+
+router.get('/analytics', requireApproved, asyncHandler(async (req, res) => {
+  const [stats, alumni, jobs, events] = await Promise.all([
+    users.getStats(req.session.user),
+    users.listApproved({}, req.session.user),
+    content.latestJobs(5, req.session.user),
+    content.upcomingEvents(5, req.session.user)
+  ]);
+
+  return res.render('analytics/index', {
+    title: 'Analytics',
+    stats,
+    alumni,
+    jobs,
+    events
+  });
+}));
+
 router.get('/feed', requireApproved, asyncHandler(async (req, res) => {
-  const posts = await content.latestPosts(30);
+  const posts = await content.latestPosts(30, req.session.user);
 
   return res.render('feed/index', {
     title: 'Kabar Alumni',
@@ -124,7 +154,7 @@ router.post('/feed', requireApproved, asyncHandler(async (req, res) => {
   };
 
   if (!data.title || !data.body) {
-    const posts = await content.latestPosts(30);
+    const posts = await content.latestPosts(30, req.session.user);
 
     return res.status(422).render('feed/index', {
       title: 'Kabar Alumni',
@@ -133,14 +163,14 @@ router.post('/feed', requireApproved, asyncHandler(async (req, res) => {
     });
   }
 
-  await content.createPost(req.session.user.id, data);
+  await content.createPost(req.session.user, data);
   req.flash('success', 'Kabar berhasil dipublikasikan.');
 
   return res.redirect('/feed');
 }));
 
 router.get('/events', requireApproved, asyncHandler(async (req, res) => {
-  const events = await content.upcomingEvents(30);
+  const events = await content.upcomingEvents(30, req.session.user);
 
   return res.render('events/index', {
     title: 'Event & Reuni',
@@ -159,7 +189,7 @@ router.post('/events', requireApproved, asyncHandler(async (req, res) => {
   };
 
   if (!data.title || !data.eventDate || !data.location || !data.description) {
-    const events = await content.upcomingEvents(30);
+    const events = await content.upcomingEvents(30, req.session.user);
 
     return res.status(422).render('events/index', {
       title: 'Event & Reuni',
@@ -168,7 +198,7 @@ router.post('/events', requireApproved, asyncHandler(async (req, res) => {
     });
   }
 
-  await content.createEvent(req.session.user.id, data);
+  await content.createEvent(req.session.user, data);
   req.flash('success', 'Event berhasil dibuat.');
 
   return res.redirect('/events');
@@ -176,14 +206,14 @@ router.post('/events', requireApproved, asyncHandler(async (req, res) => {
 
 router.post('/events/:id/rsvp', requireApproved, asyncHandler(async (req, res) => {
   const response = ['hadir', 'mungkin', 'tidak'].includes(req.body.response) ? req.body.response : 'hadir';
-  await content.rsvpEvent(req.params.id, req.session.user.id, response);
+  await content.rsvpEvent(req.params.id, req.session.user, response);
   req.flash('success', 'RSVP berhasil disimpan.');
 
   return res.redirect('/events');
 }));
 
 router.get('/jobs', requireApproved, asyncHandler(async (req, res) => {
-  const jobs = await content.latestJobs(30);
+  const jobs = await content.latestJobs(30, req.session.user);
 
   return res.render('jobs/index', {
     title: 'Lowongan Alumni',
@@ -203,7 +233,7 @@ router.post('/jobs', requireApproved, asyncHandler(async (req, res) => {
   };
 
   if (!data.title || !data.company || !data.location || !data.description) {
-    const jobs = await content.latestJobs(30);
+    const jobs = await content.latestJobs(30, req.session.user);
 
     return res.status(422).render('jobs/index', {
       title: 'Lowongan Alumni',
@@ -212,7 +242,7 @@ router.post('/jobs', requireApproved, asyncHandler(async (req, res) => {
     });
   }
 
-  await content.createJob(req.session.user.id, data);
+  await content.createJob(req.session.user, data);
   req.flash('success', 'Lowongan berhasil dipasang.');
 
   return res.redirect('/jobs');

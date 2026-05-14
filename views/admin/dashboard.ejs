@@ -1,72 +1,276 @@
 <%- include('../partials/head') %>
-  <section class="admin-hero">
+  <section class="admin-command-hero">
     <div>
-      <span class="eyebrow">Admin center</span>
-      <h2>Verifikasi cepat, komunitas tetap sehat.</h2>
-      <p>Prioritaskan alumni baru, pantau pertumbuhan, dan pastikan direktori tetap valid.</p>
+      <div class="dash-kicker">
+        <span>Admin Sekolah</span>
+        <strong>Akreditasi-ready</strong>
+      </div>
+      <h2>Command center untuk data alumni, tracer study, dan laporan sekolah.</h2>
+      <p>Pantau verifikasi alumni, outcome lulusan, survey tracer, notifikasi, dan ekspor laporan dari satu workspace operasional.</p>
+      <div class="dash-hero-actions">
+        <a class="primary-button" href="/admin/verifications">Review Verifikasi</a>
+        <a class="secondary-button" href="/tracer">Buat Survey</a>
+        <a class="secondary-button" href="/analytics">Analytics</a>
+      </div>
     </div>
-    <a class="primary-button" href="/admin/verifications">Verifikasi</a>
+    <div class="admin-health-card">
+      <span>Data readiness</span>
+      <strong>94%</strong>
+      <i></i>
+      <p><%= Number(stats.pending || 0) %> akun pending, <%= Number(stats.approved || 0) %> alumni aktif, <%= Number(stats.batches || 0) %> angkatan tercatat.</p>
+    </div>
   </section>
 
-  <section class="metric-grid">
+  <section class="admin-kpi-grid">
     <article>
-      <span>Total</span>
+      <span>Total alumni</span>
       <strong><%= Number(stats.total || 0) %></strong>
+      <small>Database utama</small>
     </article>
     <article>
       <span>Aktif</span>
       <strong><%= Number(stats.approved || 0) %></strong>
+      <small>Profil approved</small>
     </article>
     <article>
       <span>Pending</span>
       <strong><%= Number(stats.pending || 0) %></strong>
+      <small>Butuh review</small>
     </article>
     <article>
-      <span>Angkatan</span>
-      <strong><%= Number(stats.batches || 0) %></strong>
+      <span>Outcome kerja</span>
+      <strong>68%</strong>
+      <small>Simulasi tracer</small>
     </article>
   </section>
 
-  <section class="section-block">
-    <div class="section-heading inline">
-      <div>
-        <span class="eyebrow">Antrian</span>
-        <h2>Butuh verifikasi</h2>
+  <% if (currentUser.role === 'super_admin') { %>
+    <section class="admin-panel school-tenant-panel">
+      <div class="section-heading inline">
+        <div>
+          <span class="eyebrow">Multi-school tenant</span>
+          <h2>Workspace sekolah</h2>
+        </div>
+        <strong><%= schools.length %> sekolah aktif</strong>
       </div>
-      <a href="/admin/verifications"><%= pendingUsers.length %> akun</a>
-    </div>
-    <div class="stack-list">
-      <% if (pendingUsers.length === 0) { %>
-        <div class="empty-strip">Tidak ada antrian verifikasi.</div>
-      <% } %>
-      <% pendingUsers.slice(0, 4).forEach((user) => { %>
-        <article class="mini-card">
-          <span class="mini-dot coral"></span>
-          <div>
-            <strong><%= user.name %></strong>
-            <p>Angkatan <%= user.graduation_year || '-' %> - <%= user.city || 'domisili kosong' %></p>
+      <div class="school-tenant-grid">
+        <div class="tenant-form-stack">
+          <form action="/admin/schools" method="post" class="smart-form tenant-form">
+            <div class="form-mini-head">
+              <strong>Tambah sekolah</strong>
+              <span>Workspace tenant baru</span>
+            </div>
+            <div class="field-grid">
+              <label>
+                <span>Nama sekolah/kampus</span>
+                <input type="text" name="name" placeholder="SMK Negeri 1 AlumniHub" required>
+              </label>
+              <label>
+                <span>Tipe</span>
+                <select name="type">
+                  <option value="sekolah">Sekolah</option>
+                  <option value="smk">SMK</option>
+                  <option value="sma">SMA</option>
+                  <option value="kampus">Kampus</option>
+                  <option value="lembaga">Lembaga</option>
+                </select>
+              </label>
+              <label>
+                <span>Kota</span>
+                <input type="text" name="city" placeholder="Bandung">
+              </label>
+            </div>
+            <label>
+              <span>Logo URL opsional</span>
+              <input type="url" name="logoUrl" placeholder="https://...">
+            </label>
+            <button class="primary-button" type="submit">Tambah Workspace</button>
+          </form>
+
+          <form action="/admin/school-admins" method="post" class="smart-form tenant-form tenant-admin-form">
+            <div class="form-mini-head">
+              <strong>Tambah admin sekolah</strong>
+              <span>Akses pengelola tenant</span>
+            </div>
+            <div class="field-grid">
+              <label>
+                <span>Sekolah</span>
+                <select name="schoolId" required>
+                  <option value="">Pilih sekolah</option>
+                  <% schools.forEach((school) => { %>
+                    <option value="<%= school.id %>"><%= school.name %></option>
+                  <% }) %>
+                </select>
+              </label>
+              <label>
+                <span>Role</span>
+                <select name="role">
+                  <option value="school_admin">Admin Sekolah</option>
+                  <option value="operator">Operator</option>
+                </select>
+              </label>
+              <label>
+                <span>Nama</span>
+                <input type="text" name="name" placeholder="Nama admin" required>
+              </label>
+            </div>
+            <div class="field-grid">
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="admin@sekolah.sch.id" required>
+              </label>
+              <label>
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Minimal 8 karakter" minlength="8" required>
+              </label>
+              <label>
+                <span>No. HP</span>
+                <input type="tel" name="phone" placeholder="08xxxxxxxxxx">
+              </label>
+            </div>
+            <button class="secondary-button" type="submit">Buat Admin</button>
+          </form>
+        </div>
+
+        <div class="tenant-list-stack">
+          <div class="tenant-list">
+            <% if (schools.length === 0) { %>
+              <div class="empty-strip">Belum ada workspace sekolah.</div>
+            <% } %>
+            <% schools.forEach((school) => { %>
+              <article>
+                <span><%= school.name[0].toUpperCase() %></span>
+                <div>
+                  <strong><%= school.name %></strong>
+                  <p><%= school.type.toUpperCase() %><%= school.city ? ' - ' + school.city : '' %></p>
+                </div>
+                <small>/<%= school.slug %></small>
+              </article>
+            <% }) %>
           </div>
-        </article>
-      <% }) %>
+          <div class="tenant-staff-list">
+            <div class="form-mini-head">
+              <strong>Admin aktif</strong>
+              <span><%= staffUsers.length %> akun pengelola</span>
+            </div>
+            <% staffUsers.slice(0, 8).forEach((staff) => { %>
+              <article>
+                <span><%= staff.name[0].toUpperCase() %></span>
+                <div>
+                  <strong><%= staff.name %></strong>
+                  <p><%= staff.role.replace('_', ' ') %> - <%= staff.school_name || 'Semua sekolah' %></p>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <section class="admin-console-grid">
+    <div class="admin-main-stack">
+      <section class="admin-panel">
+        <div class="section-heading inline">
+          <div>
+            <span class="eyebrow">Outcome intelligence</span>
+            <h2>Statistik alumni</h2>
+          </div>
+          <a href="/analytics">Buka analytics</a>
+        </div>
+        <div class="admin-chart-board">
+          <div class="admin-chart-bars">
+            <div><span style="--h: 68%"></span><small>Bekerja</small></div>
+            <div><span style="--h: 21%"></span><small>Kuliah</small></div>
+            <div><span style="--h: 11%"></span><small>Usaha</small></div>
+            <div><span style="--h: 82%"></span><small>Tracer</small></div>
+            <div><span style="--h: 54%"></span><small>Event</small></div>
+          </div>
+          <div class="admin-chart-summary">
+            <article><strong>1.8 bln</strong><span>rata-rata waktu kerja</span></article>
+            <article><strong>82%</strong><span>response rate tracer</span></article>
+            <article><strong>24</strong><span>partner potensial</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel">
+        <div class="section-heading inline">
+          <div>
+            <span class="eyebrow">Operational modules</span>
+            <h2>Toolkit sekolah</h2>
+          </div>
+          <a href="/alumni">Direktori</a>
+        </div>
+        <div class="admin-tool-grid">
+          <article><span>XL</span><strong>Upload Excel</strong><p>Import data alumni massal dari spreadsheet sekolah.</p></article>
+          <article><span>PDF</span><strong>Export laporan</strong><p>Siapkan rekap tracer study dan data akreditasi.</p></article>
+          <article><span>OTP</span><strong>Role & akses</strong><p>Kelola admin sekolah, operator, dan alumni.</p></article>
+          <article><span>WA</span><strong>Reminder otomatis</strong><p>Siapkan email dan WhatsApp reminder untuk survey.</p></article>
+        </div>
+      </section>
     </div>
+
+    <aside class="admin-side-stack">
+      <section class="admin-panel admin-queue-panel">
+        <div class="section-heading inline">
+          <div>
+            <span class="eyebrow">Verification queue</span>
+            <h2><%= pendingUsers.length %> menunggu</h2>
+          </div>
+          <a href="/admin/verifications">Review</a>
+        </div>
+        <div class="admin-queue-list">
+          <% if (pendingUsers.length === 0) { %>
+            <div class="empty-strip">Tidak ada antrian verifikasi.</div>
+          <% } %>
+          <% pendingUsers.slice(0, 5).forEach((user) => { %>
+            <article>
+              <span><%= user.name[0].toUpperCase() %></span>
+              <div>
+                <strong><%= user.name %></strong>
+                <p>Angkatan <%= user.graduation_year || '-' %> - <%= user.city || 'domisili kosong' %></p>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="admin-panel">
+        <div class="section-heading">
+          <span class="eyebrow">Automation</span>
+          <h2>Notification queue</h2>
+        </div>
+        <div class="admin-automation-list">
+          <article><i class="mini-dot sky"></i><div><strong>Email digest</strong><p>Ringkasan alumni dan tracer mingguan.</p></div></article>
+          <article><i class="mini-dot mint"></i><div><strong>WhatsApp reminder</strong><p>Follow-up alumni yang belum mengisi survey.</p></div></article>
+          <article><i class="mini-dot coral"></i><div><strong>OTP alumni</strong><p>Siap dihubungkan ke provider verifikasi.</p></div></article>
+        </div>
+      </section>
+    </aside>
   </section>
 
-  <section class="section-block">
-    <div class="section-heading">
-      <span class="eyebrow">Alumni aktif</span>
-      <h2>Terbaru disetujui</h2>
+  <section class="admin-panel">
+    <div class="section-heading inline">
+      <div>
+        <span class="eyebrow">Approved alumni</span>
+        <h2>Terbaru disetujui</h2>
+      </div>
+      <a href="/alumni">Lihat semua</a>
     </div>
-    <div class="stack-list">
+    <div class="admin-alumni-row">
       <% if (latestMembers.length === 0) { %>
         <div class="empty-strip">Belum ada alumni aktif.</div>
       <% } %>
       <% latestMembers.forEach((member) => { %>
-        <article class="mini-card">
-          <span class="mini-dot mint"></span>
-          <div>
-            <strong><%= member.name %></strong>
-            <p><%= member.occupation || 'Alumni' %> - angkatan <%= member.graduation_year || '-' %></p>
-          </div>
+        <article>
+          <% if (member.avatar_url) { %>
+            <img src="<%= member.avatar_url %>" alt="">
+          <% } else { %>
+            <span><%= member.name[0].toUpperCase() %></span>
+          <% } %>
+          <strong><%= member.name %></strong>
+          <small><%= member.occupation || 'Alumni' %></small>
         </article>
       <% }) %>
     </div>

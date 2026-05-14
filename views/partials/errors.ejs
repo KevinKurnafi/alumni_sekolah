@@ -1,7 +1,14 @@
 <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
-  <div class="form-errors">
-    <% errors.forEach((error) => { %>
-      <p><%= error %></p>
-    <% }) %>
+  <div class="alert-modal" role="alertdialog" aria-modal="true" data-alert-modal>
+    <div class="alert-dialog alert-danger">
+      <div class="alert-icon">!</div>
+      <div class="alert-copy">
+        <strong>Terjadi kesalahan</strong>
+        <% errors.forEach((error) => { %>
+          <p><%= error %></p>
+        <% }) %>
+      </div>
+      <button class="alert-button" type="button" data-alert-close>OK</button>
+    </div>
   </div>
 <% } %>

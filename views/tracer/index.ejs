@@ -1,0 +1,91 @@
+<%- include('../partials/head') %>
+  <section class="module-hero tracer-hero">
+    <div class="module-hero-copy">
+      <span class="module-kicker">Tracer Study System</span>
+      <h2>Survey tracer yang terasa otomatis, cepat, dan siap akreditasi.</h2>
+      <p>Buat pertanyaan custom, pantau response rate, dan jalankan reminder alumni dari satu dashboard operasional.</p>
+      <div class="module-pills">
+        <span>Response 82%</span>
+        <span><%= Number(stats.pending || 0) %> pending</span>
+        <span>4 survey aktif</span>
+      </div>
+    </div>
+    <a class="primary-button" href="#survey-builder">Buat Survey</a>
+  </section>
+
+  <section class="module-metric-grid">
+    <article><span>Response rate</span><strong>82%</strong><i style="--w:82%"></i></article>
+    <article><span>Survey aktif</span><strong>4</strong><i style="--w:58%"></i></article>
+    <article><span>Reminder terkirim</span><strong>1.248</strong><i style="--w:76%"></i></article>
+    <article><span>Alumni pending</span><strong><%= Number(stats.pending || 0) %></strong><i style="--w:35%"></i></article>
+  </section>
+
+  <section class="neo-dashboard-layout">
+    <div class="main-column">
+      <section id="survey-builder" class="neo-panel survey-command">
+        <div class="section-heading inline">
+          <div>
+            <span class="eyebrow">Survey builder</span>
+            <h2>Tracer lulusan 2026</h2>
+          </div>
+          <span class="live-chip">Draft</span>
+        </div>
+        <div class="question-list neo-question-list">
+          <article><span>Pilihan ganda</span><strong>Apa status utama Anda saat ini?</strong><p>Bekerja, kuliah, wirausaha, mencari kerja.</p></article>
+          <article><span>Skala penilaian</span><strong>Seberapa relevan kompetensi sekolah dengan pekerjaan?</strong><p>Skala 1 sampai 5 untuk evaluasi kurikulum.</p></article>
+          <article><span>Jawaban singkat</span><strong>Nama perusahaan atau kampus saat ini</strong><p>Dipakai untuk mapping partner dan jejaring alumni.</p></article>
+        </div>
+      </section>
+
+      <section class="neo-panel">
+        <div class="section-heading inline">
+          <div>
+            <span class="eyebrow">Statistik jawaban</span>
+            <h2>Status alumni</h2>
+          </div>
+          <a href="/alumni">Lihat data</a>
+        </div>
+        <div class="neo-donut-row">
+          <div class="donut-chart" style="--p1: 68%; --p2: 89%"></div>
+          <div class="legend-list">
+            <span><i class="legend-blue"></i> Bekerja 68%</span>
+            <span><i class="legend-green"></i> Kuliah 21%</span>
+            <span><i class="legend-orange"></i> Wirausaha 11%</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side-column">
+      <section class="neo-panel">
+        <div class="section-heading">
+          <span class="eyebrow">Reminder otomatis</span>
+          <h2>Notification queue</h2>
+        </div>
+        <div class="neo-stack-list">
+          <article><span class="mini-dot sky"></span><div><strong>Email batch</strong><p>420 alumni dikirim malam ini.</p></div></article>
+          <article><span class="mini-dot mint"></span><div><strong>WhatsApp reminder</strong><p>Follow-up alumni belum mengisi.</p></div></article>
+          <article><span class="mini-dot coral"></span><div><strong>OTP login</strong><p>Siap dihubungkan ke provider.</p></div></article>
+        </div>
+      </section>
+
+      <section class="neo-panel">
+        <div class="section-heading">
+          <span class="eyebrow">Sample responden</span>
+          <h2>Alumni terbaru</h2>
+        </div>
+        <div class="neo-stack-list">
+          <% if (latestMembers.length === 0) { %>
+            <div class="empty-strip">Belum ada alumni aktif.</div>
+          <% } %>
+          <% latestMembers.slice(0, 4).forEach((member) => { %>
+            <article>
+              <span class="mini-dot mint"></span>
+              <div><strong><%= member.name %></strong><p>Angkatan <%= member.graduation_year || '-' %> - <%= member.occupation || 'Alumni' %></p></div>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+    </aside>
+  </section>
+<%- include('../partials/footer') %>

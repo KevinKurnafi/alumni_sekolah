@@ -1,24 +1,34 @@
 <% if (currentUser && currentUser.status === 'approved') { %>
   <nav class="bottom-nav" aria-label="Navigasi utama">
-    <a class="<%= currentPath === '/dashboard' ? 'active' : '' %>" href="/dashboard">
-      <span class="nav-icon">H</span>
-      <span>Home</span>
+    <a class="app-nav-link <%= currentPath === '/dashboard' ? 'active' : '' %>" href="/dashboard">
+      <span class="nav-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h7V4H4v9Z"></path><path d="M13 20h7V4h-7v16Z"></path><path d="M4 20h7v-5H4v5Z"></path></svg></span>
+      <span class="nav-link-text">Dashboard</span>
     </a>
-    <a class="<%= currentPath.startsWith('/alumni') ? 'active' : '' %>" href="/alumni">
-      <span class="nav-icon">A</span>
-      <span>Alumni</span>
+    <a class="app-nav-link <%= currentPath.startsWith('/alumni') ? 'active' : '' %>" href="/alumni">
+      <span class="nav-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0"></path><path d="M4 20a8 8 0 0 1 16 0"></path><path d="M18 8.5a3 3 0 0 1 3 3"></path><path d="M21 20a5.5 5.5 0 0 0-3-4.9"></path></svg></span>
+      <span class="nav-link-text">Alumni</span>
     </a>
-    <a class="<%= currentPath.startsWith('/feed') ? 'active' : '' %>" href="/feed">
-      <span class="nav-icon">F</span>
-      <span>Kabar</span>
+    <a class="app-nav-link <%= currentPath.startsWith('/tracer') ? 'active' : '' %>" href="/tracer">
+      <span class="nav-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"></path><path d="m8 9 2 2 4-4"></path><path d="M8 15h8"></path></svg></span>
+      <span class="nav-link-text">Tracer</span>
     </a>
-    <a class="<%= currentPath.startsWith('/events') ? 'active' : '' %>" href="/events">
-      <span class="nav-icon">E</span>
-      <span>Event</span>
+    <a class="app-nav-link <%= currentPath.startsWith('/analytics') ? 'active' : '' %>" href="/analytics">
+      <span class="nav-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16v-5"></path><path d="M12 16V8"></path><path d="M16 16v-9"></path></svg></span>
+      <span class="nav-link-text">Analytics</span>
     </a>
-    <a class="<%= currentPath.startsWith('/jobs') ? 'active' : '' %>" href="/jobs">
-      <span class="nav-icon">J</span>
-      <span>Karier</span>
+    <a class="app-nav-link <%= currentPath.startsWith('/jobs') ? 'active' : '' %>" href="/jobs">
+      <span class="nav-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path><path d="M4 8h16v11H4z"></path><path d="M9 13h6"></path></svg></span>
+      <span class="nav-link-text">Jobs</span>
     </a>
+    <a class="app-nav-link <%= currentPath.startsWith('/events') ? 'active' : '' %>" href="/events">
+      <span class="nav-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4"></path><path d="M17 3v4"></path><path d="M4 8h16"></path><path d="M5 5h14v15H5z"></path><path d="M8 12h3"></path><path d="M13 12h3"></path><path d="M8 16h3"></path></svg></span>
+      <span class="nav-link-text">Event</span>
+    </a>
+    <% if (['operator', 'school_admin', 'admin', 'super_admin'].includes(currentUser.role)) { %>
+      <a class="app-nav-link <%= currentPath.startsWith('/admin') ? 'active' : '' %>" href="/admin">
+        <span class="nav-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 4 3.4 7 8 8 4.6-1 8-4 8-8V7l-8-4Z"></path><path d="M9 12l2 2 4-5"></path></svg></span>
+        <span class="nav-link-text">Admin</span>
+      </a>
+    <% } %>
   </nav>
 <% } %>

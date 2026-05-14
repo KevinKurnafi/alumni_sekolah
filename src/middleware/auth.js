@@ -1,3 +1,5 @@
+const ADMIN_ROLES = ['operator', 'school_admin', 'admin', 'super_admin'];
+
 function requireAuth(req, res, next) {
   if (!req.session.user) {
     req.flash('warning', 'Masuk dulu untuk lanjut.');
@@ -13,7 +15,7 @@ function requireApproved(req, res, next) {
     return res.redirect('/login');
   }
 
-  const isAdmin = ['admin', 'super_admin'].includes(req.session.user.role);
+  const isAdmin = ADMIN_ROLES.includes(req.session.user.role);
   if (req.session.user.status !== 'approved' && !isAdmin) {
     return res.status(403).render('pending', {
       title: 'Menunggu Verifikasi'
@@ -29,7 +31,7 @@ function requireAdmin(req, res, next) {
     return res.redirect('/login');
   }
 
-  if (!['admin', 'super_admin'].includes(req.session.user.role)) {
+  if (!ADMIN_ROLES.includes(req.session.user.role)) {
     req.flash('danger', 'Area ini khusus admin.');
     return res.redirect('/dashboard');
   }
@@ -40,5 +42,6 @@ function requireAdmin(req, res, next) {
 module.exports = {
   requireAuth,
   requireApproved,
-  requireAdmin
+  requireAdmin,
+  ADMIN_ROLES
 };

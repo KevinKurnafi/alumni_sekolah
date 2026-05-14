@@ -1,5 +1,12 @@
 <% if (flash) { %>
-  <div class="flash flash-<%= flash.type %>" role="status">
-    <%= flash.message %>
+  <div class="alert-modal" role="status" data-alert-modal>
+    <div class="alert-dialog alert-<%= flash.type %>">
+      <div class="alert-icon"><%= flash.type === 'success' ? '✓' : flash.type === 'warning' ? '!' : 'i' %></div>
+      <div class="alert-copy">
+        <strong><%= flash.type === 'success' ? 'Berhasil' : flash.type === 'warning' ? 'Perhatian' : 'Informasi' %></strong>
+        <p><%= flash.message %></p>
+      </div>
+      <button class="alert-button" type="button" data-alert-close>OK</button>
+    </div>
   </div>
 <% } %>

@@ -1,27 +1,51 @@
-<%- include('../partials/head', { hideTopbar: true, screenClass: 'auth-screen' }) %>
-  <section class="auth-brand">
-    <a class="brand-pill brand-pill-large" href="/">
-      <span>AS</span>
-    </a>
-    <div>
-      <span class="eyebrow">Masuk alumni</span>
-      <h1>Buka akses komunitas sekolah.</h1>
-    </div>
-  </section>
+<%- include('../partials/head', { hideTopbar: true, screenClass: 'auth-screen login-screen' }) %>
+  <section class="login-shell">
+    <section class="login-card">
+      <div class="login-orbital login-hud-layer" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <a class="register-card-brand" href="/">
+        <img src="/logo%20app%20alumnihub.png" alt="AlumniHub">
+        <strong>AlumniHub</strong>
+      </a>
 
-  <section class="form-panel">
-    <%- include('../partials/errors') %>
-    <form action="/login" method="post" class="smart-form">
-      <label>
-        <span>Email</span>
-        <input type="email" name="email" value="<%= form.email || '' %>" autocomplete="email" required>
-      </label>
-      <label>
-        <span>Password</span>
-        <input type="password" name="password" autocomplete="current-password" required>
-      </label>
-      <button class="primary-button" type="submit">Masuk</button>
-    </form>
-    <p class="switch-copy">Belum terdaftar? <a href="/register">Gabung sebagai alumni</a></p>
+      <div class="login-card-head">
+        <div class="login-kicker">
+          <span class="eyebrow">Secure login</span>
+          <small>v2.6</small>
+        </div>
+        <h1>Selamat datang kembali.</h1>
+        <p>Akses portal alumni, tracer study, event, dan dashboard komunitas sekolah.</p>
+      </div>
+
+      <%- include('../partials/errors') %>
+
+      <form action="/login" method="post" class="smart-form login-form">
+        <label class="field-control">
+          <span>Email</span>
+          <i>@</i>
+          <input type="email" name="email" value="<%= form.email || '' %>" autocomplete="email" placeholder="nama@email.com" required>
+        </label>
+        <label class="field-control">
+          <span>Password</span>
+          <i>*</i>
+          <input type="password" name="password" autocomplete="current-password" placeholder="Masukkan password" required>
+        </label>
+
+        <div class="login-options">
+          <label>
+            <input type="checkbox" name="remember">
+            <span>Ingat saya</span>
+          </label>
+          <a href="/register">Buat akun</a>
+        </div>
+
+        <button class="primary-button" type="submit">Masuk ke Dashboard</button>
+      </form>
+
+      <p class="switch-copy">Belum terdaftar? <a href="/register">Gabung sebagai alumni</a></p>
+    </section>
   </section>
 <%- include('../partials/footer') %>

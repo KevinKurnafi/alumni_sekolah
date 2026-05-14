@@ -1,0 +1,81 @@
+<%- include('../partials/head') %>
+  <section class="module-hero analytics-hero">
+    <div class="module-hero-copy">
+      <span class="module-kicker">Analytics Intelligence</span>
+      <h2>Insight alumni untuk keputusan sekolah, akreditasi, dan partner industri.</h2>
+      <p>Pantau outcome kerja, kampus tujuan, jurusan produktif, response rate, dan waktu tunggu kerja.</p>
+      <div class="module-pills">
+        <span><%= Number(stats.total || 0) %> total alumni</span>
+        <span><%= Number(stats.approved || 0) %> aktif</span>
+        <span>1.8 bln avg kerja</span>
+      </div>
+    </div>
+    <div class="export-actions">
+      <button class="secondary-button" type="button">Export PDF</button>
+      <button class="primary-button" type="button">Export Excel</button>
+    </div>
+  </section>
+
+  <section class="module-metric-grid">
+    <article><span>Total alumni</span><strong><%= Number(stats.total || 0) %></strong><i style="--w:74%"></i></article>
+    <article><span>Alumni aktif</span><strong><%= Number(stats.approved || 0) %></strong><i style="--w:64%"></i></article>
+    <article><span>Bekerja</span><strong>68%</strong><i style="--w:68%"></i></article>
+    <article><span>Response tracer</span><strong>82%</strong><i style="--w:82%"></i></article>
+  </section>
+
+  <section class="neo-dashboard-layout">
+    <div class="main-column">
+      <section class="neo-panel analytics-command">
+        <div class="section-heading">
+          <span class="eyebrow">Career outcome</span>
+          <h2>Distribusi status alumni</h2>
+        </div>
+        <div class="analytics-bars neo-analytics-bars">
+          <div><span>Bekerja</span><strong>68%</strong><i style="--w: 68%"></i></div>
+          <div><span>Kuliah</span><strong>21%</strong><i style="--w: 21%"></i></div>
+          <div><span>Wirausaha</span><strong>11%</strong><i style="--w: 11%"></i></div>
+          <div><span>Aktif mengisi tracer</span><strong>82%</strong><i style="--w: 82%"></i></div>
+        </div>
+      </section>
+
+      <section class="neo-panel">
+        <div class="section-heading">
+          <span class="eyebrow">Jurusan</span>
+          <h2>Program paling produktif</h2>
+        </div>
+        <div class="modern-table neo-table">
+          <div><strong>Jurusan</strong><strong>Outcome</strong><strong>Avg kerja</strong></div>
+          <div><span>Rekayasa Perangkat Lunak</span><span>84%</span><span>1.4 bln</span></div>
+          <div><span>Akuntansi</span><span>76%</span><span>2.1 bln</span></div>
+          <div><span>Multimedia</span><span>72%</span><span>1.9 bln</span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side-column">
+      <section class="neo-panel">
+        <div class="section-heading">
+          <span class="eyebrow">Perusahaan</span>
+          <h2>Tempat alumni bekerja</h2>
+        </div>
+        <div class="neo-stack-list">
+          <article><span class="mini-dot sky"></span><div><strong>PT Teknologi Nusantara</strong><p>42 alumni</p></div></article>
+          <article><span class="mini-dot mint"></span><div><strong>Bank Mandiri</strong><p>31 alumni</p></div></article>
+          <article><span class="mini-dot coral"></span><div><strong>Startup Edutech</strong><p>24 alumni</p></div></article>
+        </div>
+      </section>
+
+      <section class="neo-panel">
+        <div class="section-heading">
+          <span class="eyebrow">Kampus tujuan</span>
+          <h2>Pendidikan lanjutan</h2>
+        </div>
+        <div class="neo-stack-list">
+          <article><span class="mini-dot sky"></span><div><strong>Universitas Indonesia</strong><p>18 alumni</p></div></article>
+          <article><span class="mini-dot mint"></span><div><strong>Politeknik Negeri</strong><p>15 alumni</p></div></article>
+          <article><span class="mini-dot coral"></span><div><strong>Universitas Terbuka</strong><p>13 alumni</p></div></article>
+        </div>
+      </section>
+    </aside>
+  </section>
+<%- include('../partials/footer') %>

@@ -1,8 +1,26 @@
 <%- include('../partials/head') %>
-  <section class="search-panel">
-    <form action="/alumni" method="get" class="search-form">
-      <label class="search-input">
-        <span>Cari alumni</span>
+  <section class="module-hero alumni-hero">
+    <div class="module-hero-copy">
+      <span class="module-kicker">Alumni Directory</span>
+      <h2>Data alumni yang cepat dicari, jelas dibaca, dan siap untuk tracer.</h2>
+      <p>Temukan alumni berdasarkan nama, angkatan, jurusan, kota, profesi, atau perusahaan dalam workspace sekolah.</p>
+      <div class="module-pills">
+        <span><%= alumni.length %> hasil tampil</span>
+        <span><%= directoryFilters.years.length %> angkatan</span>
+        <span><%= directoryFilters.majors.length %> jurusan</span>
+      </div>
+    </div>
+    <div class="module-orbit" aria-hidden="true">
+      <span></span>
+      <strong><%= alumni.length %></strong>
+      <small>matched profiles</small>
+    </div>
+  </section>
+
+  <section class="command-filter-panel">
+    <form action="/alumni" method="get" class="search-form command-filter-form">
+      <label class="command-search">
+        <span>Search alumni graph</span>
         <input type="search" name="q" value="<%= filters.q || '' %>" placeholder="Nama, profesi, perusahaan, kota">
       </label>
       <div class="filter-grid">
@@ -29,17 +47,17 @@
     </form>
   </section>
 
-  <section class="directory-grid">
+  <section class="neo-directory-grid">
     <% if (alumni.length === 0) { %>
-      <div class="empty-state">
+      <div class="empty-state neo-empty">
         <span class="empty-mark">0</span>
         <h2>Belum ada hasil</h2>
         <p>Coba ganti kata kunci atau filter pencarian.</p>
       </div>
     <% } %>
 
-    <% alumni.forEach((member) => { %>
-      <a class="alumni-card" href="/alumni/<%= member.id %>">
+    <% alumni.forEach((member, index) => { %>
+      <a class="alumni-orbit-card" href="/alumni/<%= member.id %>" style="--delay:<%= index %>">
         <div class="profile-visual">
           <% if (member.avatar_url) { %>
             <img src="<%= member.avatar_url %>" alt="">
@@ -48,10 +66,12 @@
           <% } %>
         </div>
         <div class="alumni-copy">
-          <strong><%= member.name %></strong>
+          <div class="card-mini-top">
+            <strong><%= member.name %></strong>
+            <em><%= member.graduation_year || '-' %></em>
+          </div>
           <p><%= member.occupation || 'Alumni' %><% if (member.company) { %> di <%= member.company %><% } %></p>
           <div class="chip-row">
-            <span><%= member.graduation_year || '-' %></span>
             <span><%= member.major || 'Umum' %></span>
             <span><%= member.city || 'Domisili kosong' %></span>
           </div>

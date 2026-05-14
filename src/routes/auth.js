@@ -2,12 +2,14 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const asyncHandler = require('../utils/async-handler');
 const users = require('../models/users');
+const schools = require('../models/schools');
 
 const router = express.Router();
 
 function registrationPayload(body) {
   return {
     name: String(body.name || '').trim(),
+    schoolId: Number(body.schoolId) || null,
     email: String(body.email || '').trim().toLowerCase(),
     password: String(body.password || ''),
     phone: String(body.phone || '').trim(),
@@ -24,31 +26,42 @@ function registrationPayload(body) {
   };
 }
 
-router.get('/register', (req, res) => {
+router.get('/register', asyncHandler(async (req, res) => {
+  const schoolOptions = await schools.listSchools();
+
   res.render('auth/register', {
     title: 'Daftar Alumni',
     form: {},
-    errors: []
+    errors: [],
+    schools: schoolOptions
   });
-});
+}));
 
 router.post('/register', asyncHandler(async (req, res) => {
   const form = registrationPayload(req.body);
   const errors = [];
 
   if (!form.name) errors.push('Nama wajib diisi.');
+  if (!form.schoolId) errors.push('Sekolah wajib dipilih.');
   if (!form.email) errors.push('Email wajib diisi.');
   if (!form.password || form.password.length < 8) errors.push('Password minimal 8 karakter.');
   if (!form.graduationYear) errors.push('Tahun lulus wajib diisi.');
 
-  const existing = form.email ? await users.findByEmail(form.email) : null;
+  const [existing, selectedSchool, schoolOptions] = await Promise.all([
+    form.email ? users.findByEmail(form.email) : null,
+    form.schoolId ? schools.findById(form.schoolId) : null,
+    schools.listSchools()
+  ]);
+
   if (existing) errors.push('Email ini sudah terdaftar.');
+  if (form.schoolId && !selectedSchool) errors.push('Sekolah tidak ditemukan.');
 
   if (errors.length > 0) {
     return res.status(422).render('auth/register', {
       title: 'Daftar Alumni',
       form,
-      errors
+      errors,
+      schools: schoolOptions
     });
   }
 

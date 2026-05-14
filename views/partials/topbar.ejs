@@ -1,6 +1,6 @@
 <header class="topbar">
   <a class="brand-pill" href="<%= currentUser ? '/dashboard' : '/' %>" aria-label="<%= appName %>">
-    <span>AS</span>
+    <img src="/logo%20app%20alumnihub.png" alt="<%= appName %>">
   </a>
   <div class="topbar-copy">
     <p><%= appName %></p>
@@ -8,13 +8,24 @@
   </div>
   <% if (currentUser) { %>
     <% const initials = currentUser.name.split(' ').filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase(); %>
-    <a class="avatar-button" href="/profile" aria-label="Profil saya">
-      <% if (currentUser.avatar_url) { %>
-        <img src="<%= currentUser.avatar_url %>" alt="">
-      <% } else { %>
-        <span><%= initials || 'AS' %></span>
-      <% } %>
-    </a>
+    <div class="topbar-actions">
+      <a class="avatar-button" href="/profile" aria-label="Profil saya">
+        <% if (currentUser.avatar_url) { %>
+          <img src="<%= currentUser.avatar_url %>" alt="">
+        <% } else { %>
+          <span><%= initials || 'AH' %></span>
+        <% } %>
+      </a>
+      <form action="/logout" method="post">
+        <button class="logout-icon-button" type="submit" aria-label="Logout">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"></path>
+            <path d="M14 8l4 4-4 4"></path>
+            <path d="M8.5 12H18"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
   <% } else { %>
     <a class="ghost-link" href="/login">Masuk</a>
   <% } %>

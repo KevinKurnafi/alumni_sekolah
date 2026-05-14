@@ -22,10 +22,16 @@ async function main() {
   const passwordHash = await bcrypt.hash(password, 12);
 
   await query(
+    `INSERT INTO schools (id, name, slug, type, city)
+     VALUES (1, 'Sekolah Demo', 'sekolah-demo', 'sekolah', 'Indonesia')
+     ON DUPLICATE KEY UPDATE name = VALUES(name)`
+  );
+
+  await query(
     `INSERT INTO users
-      (role, status, name, email, password_hash, graduation_year, major, occupation, city, show_email)
+      (school_id, role, status, name, email, password_hash, graduation_year, major, occupation, city, show_email)
      VALUES
-      ('super_admin', 'approved', ?, ?, ?, YEAR(CURDATE()), 'Pengelola Alumni', 'Administrator', 'Sekolah', TRUE)`,
+      (1, 'super_admin', 'approved', ?, ?, ?, YEAR(CURDATE()), 'Pengelola Alumni', 'Administrator', 'Sekolah', TRUE)`,
     [name, email, passwordHash]
   );
 

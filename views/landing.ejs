@@ -1,74 +1,161 @@
 <%- include('partials/head', { hideTopbar: true, screenClass: 'landing-screen' }) %>
-  <header class="landing-hero">
-    <nav class="landing-nav">
-      <a class="brand-pill brand-pill-large" href="/">
-        <span>AS</span>
+  <header class="saas-hero">
+    <nav class="landing-nav saas-nav">
+      <a class="sidebar-brand landing-brand" href="/">
+        <img class="brand-logo" src="/logo%20app%20alumnihub.png" alt="AlumniHub">
+        <strong>AlumniHub</strong>
       </a>
-      <a class="ghost-link" href="/login">Masuk</a>
+      <div class="nav-actions">
+        <a class="ghost-link" href="#faq">FAQ</a>
+        <a class="ghost-link" href="/login">Masuk</a>
+      </div>
     </nav>
 
-    <section class="hero-panel">
-      <span class="eyebrow">Ruang alumni digital</span>
-      <h1>Temukan angkatan, bangun jejaring, hidupkan kembali komunitas sekolah.</h1>
-      <p>Direktori alumni, kabar komunitas, event reuni, dan lowongan kerja dalam satu pengalaman mobile yang cepat.</p>
-      <div class="hero-actions">
-        <a class="primary-button" href="/register">Gabung Alumni</a>
-        <a class="secondary-button" href="/login">Saya Sudah Punya Akun</a>
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">SaaS alumni & tracer study</span>
+        <h1>Platform Tracer Study & Alumni Management Modern</h1>
+        <p>AlumniHub membantu sekolah, SMK, SMA, kampus, dan lembaga pendidikan mendata alumni, memantau karir, mengirim survey tracer otomatis, dan menyiapkan data akreditasi dari satu dashboard.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="/register">Mulai Gratis</a>
+          <a class="secondary-button" href="/login">Request Demo</a>
+        </div>
+        <div class="trust-row">
+          <span>Akreditasi-ready</span>
+          <span>Survey otomatis</span>
+          <span>Export laporan</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=80" alt="Mahasiswa dan alumni berdiskusi di kampus">
+        <div class="floating-dashboard">
+          <div class="dash-head">
+            <strong>Tracer Overview</strong>
+            <span>Live</span>
+          </div>
+          <div class="dash-bars">
+            <span style="--value: 82%"></span>
+            <span style="--value: 64%"></span>
+            <span style="--value: 47%"></span>
+            <span style="--value: 91%"></span>
+          </div>
+          <div class="dash-metrics">
+            <article><strong>82%</strong><span>response rate</span></article>
+            <article><strong>1.8 bln</strong><span>avg kerja</span></article>
+          </div>
+        </div>
       </div>
     </section>
   </header>
 
-  <section class="metric-ribbon">
+  <section class="metric-ribbon saas-metrics">
     <article>
-      <strong><%= Number(stats.approved || 0) %></strong>
-      <span>Alumni aktif</span>
+      <strong><%= Number(stats.approved || 0) || '12K' %></strong>
+      <span>Alumni terlacak</span>
     </article>
     <article>
-      <strong><%= Number(stats.batches || 0) %></strong>
-      <span>Angkatan</span>
+      <strong>94%</strong>
+      <span>Data siap akreditasi</span>
     </article>
     <article>
-      <strong><%= Number(stats.cities || 0) %></strong>
-      <span>Kota</span>
+      <strong>3x</strong>
+      <span>Survey lebih cepat</span>
     </article>
   </section>
 
-  <section class="section-block">
-    <div class="section-heading">
-      <span class="eyebrow">Terbaru</span>
-      <h2>Aktivitas komunitas</h2>
+  <section class="section-block marketing-section">
+    <div class="section-heading center">
+      <span class="eyebrow">Benefit</span>
+      <h2>Semua kebutuhan alumni sekolah dalam satu sistem</h2>
     </div>
-    <div class="stack-list">
-      <% if (latestMembers.length === 0 && posts.length === 0 && events.length === 0) { %>
-        <div class="empty-strip">Belum ada aktivitas. Jadilah alumni pertama yang bergabung.</div>
-      <% } %>
-      <% latestMembers.forEach((member) => { %>
-        <article class="mini-card">
-          <span class="mini-dot mint"></span>
-          <div>
-            <strong><%= member.name %></strong>
-            <p>Angkatan <%= member.graduation_year || '-' %> bergabung dari <%= member.city || 'kota belum diisi' %>.</p>
-          </div>
-        </article>
-      <% }) %>
-      <% posts.forEach((post) => { %>
-        <article class="mini-card">
-          <span class="mini-dot coral"></span>
-          <div>
-            <strong><%= post.title %></strong>
-            <p>Kabar dari <%= post.name %>.</p>
-          </div>
-        </article>
-      <% }) %>
-      <% events.forEach((event) => { %>
-        <article class="mini-card">
-          <span class="mini-dot sky"></span>
-          <div>
-            <strong><%= event.title %></strong>
-            <p><%= formatDate(event.event_date) %> di <%= event.location %>.</p>
-          </div>
-        </article>
-      <% }) %>
+    <div class="feature-grid">
+      <article><span class="mini-dot sky"></span><h3>Tracer Study Otomatis</h3><p>Buat survey, kirim reminder, dan lihat response rate tanpa spreadsheet manual.</p></article>
+      <article><span class="mini-dot mint"></span><h3>Manajemen Alumni</h3><p>Direktori alumni dengan profil pendidikan, pekerjaan, skill, portofolio, dan sosial media.</p></article>
+      <article><span class="mini-dot coral"></span><h3>Analytics Akreditasi</h3><p>Pantau alumni bekerja, kuliah, wirausaha, masa tunggu kerja, dan perusahaan tujuan.</p></article>
+      <article><span class="mini-dot"></span><h3>Networking & Karier</h3><p>Job portal, event alumni, reuni, seminar, dan partner perusahaan dalam satu platform.</p></article>
     </div>
   </section>
+
+  <section class="dashboard-preview dashboard-preview-clear">
+    <div class="preview-copy">
+      <span class="eyebrow">Dashboard preview</span>
+      <h2>Data tracer yang mudah dibaca pimpinan sekolah.</h2>
+      <p>Admin sekolah bisa upload Excel, mengelola data alumni, mengirim survey, dan mengekspor laporan PDF/Excel untuk kebutuhan audit internal maupun akreditasi.</p>
+    </div>
+    <div class="preview-panel">
+      <div class="preview-toolbar">
+        <div>
+          <strong>Tracer Analytics</strong>
+          <span>Semester 2026</span>
+        </div>
+        <em>Live report</em>
+      </div>
+      <div class="preview-status-row">
+        <span>Response health</span>
+        <strong>92%</strong>
+        <i></i>
+      </div>
+      <div class="preview-grid">
+        <article><span>Total alumni</span><strong>7,240</strong><small>+18% YoY</small></article>
+        <article><span>Bekerja</span><strong>68%</strong><small>4.921 alumni</small></article>
+        <article><span>Kuliah</span><strong>21%</strong><small>1.520 alumni</small></article>
+        <article><span>Wirausaha</span><strong>11%</strong><small>799 alumni</small></article>
+      </div>
+      <div class="chart-panel">
+        <div><span style="--height: 56%"></span><small>RPL</small></div>
+        <div><span style="--height: 76%"></span><small>AKL</small></div>
+        <div><span style="--height: 48%"></span><small>DKV</small></div>
+        <div><span style="--height: 88%"></span><small>TKJ</small></div>
+        <div><span style="--height: 64%"></span><small>BDP</small></div>
+        <svg class="chart-line" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+          <path d="M12 78 C54 42, 78 58, 112 34 S178 46, 208 22 S270 28, 308 14"></path>
+          <circle cx="112" cy="34" r="4"></circle>
+          <circle cx="208" cy="22" r="4"></circle>
+          <circle cx="308" cy="14" r="4"></circle>
+        </svg>
+      </div>
+      <div class="preview-insights">
+        <article><strong>1.8 bulan</strong><span>rata-rata waktu kerja</span></article>
+        <article><strong>82%</strong><span>response rate tracer</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonial-section">
+    <article>
+      <p>"Laporan tracer study yang biasanya butuh berminggu-minggu sekarang bisa kami pantau harian. Data alumni lebih rapi dan siap dipakai untuk akreditasi."</p>
+      <strong>Wakil Kepala Sekolah Bidang Humas</strong>
+      <span>SMK Teknologi Nusantara</span>
+    </article>
+    <article>
+      <p>"AlumniHub membuat hubungan alumni dan sekolah jauh lebih hidup: event, lowongan, dan update karier bisa dikelola dari satu tempat."</p>
+      <strong>Kepala Career Center</strong>
+      <span>Kampus Mandiri Digital</span>
+    </article>
+  </section>
+
+  <section id="faq" class="faq-section">
+    <div class="section-heading center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Pertanyaan umum</h2>
+    </div>
+    <details open>
+      <summary>Apakah bisa untuk sekolah kecil?</summary>
+      <p>Bisa. Alur dibuat sederhana: import data, verifikasi alumni, kirim tracer, lalu pantau analytics.</p>
+    </details>
+    <details>
+      <summary>Apakah laporan bisa diekspor?</summary>
+      <p>Dashboard menyiapkan aksi export PDF/Excel untuk kebutuhan pelaporan dan akreditasi.</p>
+    </details>
+    <details>
+      <summary>Apakah mendukung WhatsApp reminder?</summary>
+      <p>Struktur UI sudah disiapkan untuk email dan WhatsApp reminder. Integrasi provider bisa ditambahkan pada tahap berikutnya.</p>
+    </details>
+  </section>
+
+  <footer class="marketing-footer">
+    <strong>AlumniHub</strong>
+    <span>Tracer study, alumni management, analytics, dan networking untuk institusi pendidikan modern.</span>
+  </footer>
 <%- include('partials/footer') %>
